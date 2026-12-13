@@ -1,6 +1,10 @@
-# Sobe! — tarayıcıda saklambaç
+# Mahalle — arkadaşlarla tarayıcı oyunları
 
-Akşamüstü bir mahalle bahçesinde üç boyutlu saklambaç. Tek dosyalık bir web oyunu (`index.html`, three.js).
+Ana sayfa (`index.html`) oyun merkezidir: oyun kartları, oda kurma ve sıradaki oyunlar. Oyunlar alt adreslerde: `sobe/`, `misket/`. Oyuncu adı `localStorage` `mahalle-ad` anahtarında ortaktır.
+
+## Sobe! (`sobe/`) — tarayıcıda saklambaç
+
+Akşamüstü bir mahalle bahçesinde üç boyutlu saklambaç. Tek dosyalık bir web oyunu (`sobe/index.html`, three.js).
 
 - **Tek oyunculu:** saklan (yapay zekâ ebeden kaç, ocağa koşup "sobe" de) ya da ebe ol (dört arkadaşını bul).
 - **Çevrimiçi:** "Arkadaşlarla oyna" ile oda kur, 4 harfli kodu ya da davet bağlantısını paylaş. Bir odada 12 kişiye kadar.

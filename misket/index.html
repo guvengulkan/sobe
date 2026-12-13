@@ -115,6 +115,7 @@ h1,h2,.bas{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
 
 <div id="menu" hidden>
   <div class="kart">
+    <a id="eve" href="../" style="display:inline-block;font:700 14px 'Baloo 2';color:#6a5a48;text-decoration:none;margin-bottom:4px" hidden>← Mahalle'ye dön</a>
     <h1>Misket!</h1>
     <p class="alt">Kaldırımda tebeşirle çizilmiş bir daire, içinde cam misketler. Atıcı misketinle onları dairenin dışına fırlat; en çok misketi toplayan kazanır.</p>
     <div class="etiket">Kaç kişi?</div>
@@ -837,6 +838,7 @@ const B = []; // misket görselleri (hedefler + atıcılar)
 let D = { faz: 'menu' };
 const ayar = { kisi: 2, rakip: 'ai', stil: 0, zor: 1, kalite: 'oto', fps: false, ad: '' };
 try { Object.assign(ayar, JSON.parse(localStorage.getItem('misket-ayar') || '{}')); } catch (e) {}
+try { if (!ayar.ad) ayar.ad = localStorage.getItem('mahalle-ad') || ''; } catch (e) {}
 if (ayar.stil > 2) ayar.stil = 0;
 function gorselleriKur() {
   for (const b of B) { scene.remove(b.m); scene.remove(b.k); b.m.material.dispose(); b.k.material.dispose(); }
@@ -1374,11 +1376,12 @@ function secimBagla(id, anahtar, sayi) {
   kap.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ayar[anahtar] = sayi ? +b.dataset.v : b.dataset.v; yenile(); if (anahtar === 'stil') stilUygula(ayar.stil); if (anahtar === 'kalite') kaliteSec(); ayarKaydet(); });
   yenile();
 }
-function ayarKaydet() { try { localStorage.setItem('misket-ayar', JSON.stringify(ayar)); } catch (e) {} }
+function ayarKaydet() { try { localStorage.setItem('misket-ayar', JSON.stringify(ayar)); if (ayar.ad) localStorage.setItem('mahalle-ad', ayar.ad); } catch (e) {} }
 secimBagla('#sKisi', 'kisi', true); secimBagla('#sRakip', 'rakip', false); secimBagla('#sStil', 'stil', true); secimBagla('#sZor', 'zor', true); secimBagla('#sKal', 'kalite', false);
 $('#lobiKisi').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; COK.n = +b.dataset.v; COK.sonLobi = 0; yayinla(true); });
 $('#fpsDugme').addEventListener('click', () => { ayar.fps = !ayar.fps; $('#fps').hidden = !ayar.fps; ayarKaydet(); });
 $('#fps').hidden = !ayar.fps;
+if (/^https?:$/.test(location.protocol) && !window.claude) $('#eve').hidden = false;
 function tamEkranAc() { if (!DOKUNMA || document.fullscreenElement) return; try { const p = document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); p && p.catch(() => {}); } catch (e) {} }
 $('#basla').addEventListener('click', () => { sesBaslat(); tamEkranAc(); yerelBaslat(); });
 $('#tekrar').addEventListener('click', () => { sesBaslat(); if (COK.oda) onlineBaslat(); else yerelBaslat(); });
