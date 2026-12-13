@@ -3,284 +3,488 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2b1d3a">
-<title>Mahalle: arkadaşlarla tarayıcı oyunları</title>
-<meta name="claude:search" content="Mahalle, çocuklukta sokakta oynanan oyunların tarayıcıda 2 ya da 4 kişiyle oynanan üç boyutlu hâllerini toplayan bir oyun merkezi. Saklambaç (Sobe) ve misket şimdiden oynanıyor; seksek, dokuz taş, mendil kapmaca, uçurtma gibi oyunlar sırada. Akşamüstü bir mahalle sokağı illüstrasyonu, oyun kartları ve oda koduyla arkadaş çağırma. Party games, multiplayer browser games.">
-<meta property="og:title" content="Mahalle: arkadaşlarla tarayıcı oyunları">
-<meta property="og:description" content="Saklambaç, misket ve daha fazlası. Arkadaşını çağır, oyun başlasın.">
+<meta name="theme-color" content="#f2c24f">
+<title>Mahalle: aşağı gel, oyun var</title>
+<meta name="description" content="Misket, saklambaç ve sokakta ne oynadıysak, tarayıcıda. İndirme yok, üyelik yok. Kodu gruba at, mahalle toplansın.">
+<meta name="claude:search" content="Mahalle, çocuklukta sokakta oynanan oyunların tarayıcıda arkadaşlarla oynanan üç boyutlu hâllerini toplayan bir oyun merkezi. Saklambaç (Sobe) ve misket şimdiden oynanıyor; seksek, dokuz taş, mendil kapmaca, uçurtma, yakan top, çelik çomak sırada. Hardal sarısı duvarda emaye sokak tabelası, kapı numaralı oyunlar, oda bileti ve kaldırıma tebeşirle çizilmiş seksek. Party games, multiplayer browser games.">
+<meta property="og:title" content="Mahalle: aşağı gel, oyun var">
+<meta property="og:description" content="Misket, saklambaç ve sokakta ne oynadıysak. Kodu gruba at, mahalle toplansın.">
 <meta property="og:image" content="resim/misket.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat+Brush&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: samimi, esprili, "aşağı in, oyun var"
-PICTURE: akşamüstü mahalle sokağı; her ev bir oyun
-COLOUR: alacakaranlık moru zemin, gün batımı turuncusu, krem kartlar, domates kırmızısı vurgu
-TYPE: Baloo 2 başlık, Nunito metin (Sobe ve Misket ile aynı)
+MAHALLE — tasarım notu (ayrıntısı TASARIM.md)
+Fikir : sayfa bir sokak. Üstte hardal badanalı duvar ve emaye sokak tabelası,
+        altta kaldırım: oda bileti ve tebeşirle çizilmiş seksek.
+Yazı  : Bricolage Grotesque (dar + kalın: tabela; normal: metin), Caveat Brush (tebeşir, duvar yazısı)
+Renk  : hardal duvar, emaye mavi, domates, krem kâğıt, mürekkep, asfalt
+Kural : kalın mürekkep çizgi + sert gölge (bulanık gölge yok), hap etiket yok, kart ızgarası yok
 */
-:root{--gece:#2b1d3a;--gece2:#3b2850;--krem:#fff6e6;--ink:#2b2118;--vurgu:#ff5a3c;--sari:#ffd76a;--golge:0 6px 0 rgba(0,0,0,.25)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--gece);color:var(--krem);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+@font-face{font-family:"Mahalle Yedek";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold"),local("Roboto Bold");size-adjust:80%;font-weight:400 800}
+@font-face{font-family:"Mahalle Yedek Dar";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold"),local("Roboto Bold");size-adjust:60%;font-weight:400 800}
+:root{
+  --duvar:#f2c24f; --duvar-koyu:#dba936; --yazi:#2b2118; --yazi-soluk:#5a4526;
+  --murekkep:#2b2118; --emaye:#1c4fa1; --emaye-koyu:#143a7a; --domates:#e23d22; --domates-yazi:#b82c14;
+  --kagit:#fff6e6; --sari:#ffd76a; --tebesir:#fbf6ea; --asfalt:#383532; --asfalt-koyu:#2c2a28;
+  --golge:#2b2118; --odak:#1c4fa1;
+  --tabela:"Bricolage Grotesque","Mahalle Yedek","Arial Narrow",Arial,sans-serif;
+  --el:"Caveat Brush","Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+}
+:root[data-gece]{
+  --duvar:#19213f; --duvar-koyu:#121932; --yazi:#f6ecd6; --yazi-soluk:#c3c5d6;
+  --golge:#080b18; --odak:#ffd76a; --asfalt:#1d1e2b; --asfalt-koyu:#14151f; --domates-yazi:#ff8a70;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--asfalt);color:var(--yazi);font:500 17px/1.5 var(--tabela);font-variation-settings:"wdth" 100;overflow-x:clip}
+img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
-.ic{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--odak);outline-offset:3px;border-radius:4px}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ic{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+
+/* ---------- duvar ---------- */
+.duvar{position:relative;background:var(--duvar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");padding-bottom:clamp(56px,8vw,104px);transition:background-color .5s}
+.duvar::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(60vmax 60vmax at 92% 0,rgba(255,215,106,.34),rgba(255,215,106,0) 70%)}
+:root[data-gece] .duvar::after{opacity:1}
+.duvar>*{position:relative;z-index:1}
+
 /* üst şerit */
-header.ust{position:absolute;top:0;left:0;right:0;z-index:3;padding-top:env(safe-area-inset-top)}
-header.ust .ic{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-.logo{font:800 28px "Baloo 2";color:var(--krem);text-decoration:none;text-shadow:2px 2px 0 var(--ink);display:flex;align-items:center;gap:8px}
-.logo svg{width:34px;height:34px}
-header nav{display:flex;gap:6px;flex-wrap:wrap}
-header nav a{font:700 15px "Baloo 2";text-decoration:none;padding:6px 12px;border-radius:12px;background:rgba(255,246,230,.14)}
-header nav a:hover{background:rgba(255,246,230,.28)}
-/* sahne */
-.sahne{position:relative;min-height:min(92vh,760px);display:grid;align-items:end;background:linear-gradient(#ff9a5a 0%,#ffbf7a 22%,#f7a48a 40%,#7d5b8f 78%,var(--gece) 100%);overflow:hidden}
-.sahne svg.cizim{position:absolute;inset:auto 0 0 0;width:100%;height:auto;min-height:62%;display:block}
-.sahne .yazi{position:relative;z-index:2;align-self:start;padding-top:calc(96px + env(safe-area-inset-top));text-align:center}
-.sahne h1{font-size:clamp(56px,11vw,128px);font-weight:800;color:var(--krem);text-shadow:4px 4px 0 var(--ink);letter-spacing:-.01em}
-.sahne p.alt{font:700 clamp(18px,2.6vw,24px) "Baloo 2";color:var(--ink);margin:6px auto 18px;max-width:30ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 20px "Baloo 2";color:var(--ink);background:var(--krem);border:3px solid var(--ink);border-radius:16px;padding:10px 20px;min-height:48px;text-decoration:none;box-shadow:var(--golge);cursor:pointer;transition:transform .12s}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
-.btn.ana{background:var(--vurgu);color:#fff}
-.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sari);outline-offset:3px}
-.dugmeler{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-/* bölümler */
-section{padding:clamp(48px,7vw,84px) 0}
-.bas2{font-size:clamp(34px,5vw,48px);color:var(--krem);margin-bottom:6px}
-.bas2+p{margin:0 0 28px;color:#e8d8f0;max-width:60ch}
-.oyunlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
-.kart{background:var(--krem);color:var(--ink);border:3px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.28);display:flex;flex-direction:column}
-.kart .resim{position:relative;aspect-ratio:16/10;background:#3a2a1c;overflow:hidden;border-bottom:3px solid var(--ink)}
-.kart .resim img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .5s}
-.kart .resim img.gece{position:absolute;inset:0;opacity:0}
-.kart:hover .resim img.gece{opacity:1}
-.kart .govde{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.kart h3{font-size:34px;color:var(--vurgu);text-shadow:2px 2px 0 var(--ink)}
-.etiketler{display:flex;gap:6px;flex-wrap:wrap}
-.et{font:800 13px Nunito;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:1px 9px}
-.et.k{background:var(--sari)}
-.kart p{margin:0;font-size:16px}
-.kart .dugmeler{justify-content:flex-start;margin-top:auto;padding-top:6px}
-.kart .btn{font-size:18px;padding:8px 16px;min-height:44px}
-/* oda */
-.oda{background:var(--gece2);border-top:3px solid #4d3866;border-bottom:3px solid #4d3866}
-.oda .ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
-@media(max-width:820px){.oda .ic{grid-template-columns:minmax(0,1fr)}}
-.odaKart{background:var(--krem);color:var(--ink);border:3px solid var(--ink);border-radius:24px;padding:20px 22px;box-shadow:0 10px 0 rgba(0,0,0,.28)}
-.odaKart label{display:block;font:800 14px "Baloo 2";color:#6a5a48;margin:10px 0 5px}
-.odaKart input,.odaKart select{width:100%;font:700 18px "Baloo 2";border:2.5px solid var(--ink);border-radius:14px;padding:8px 12px;min-height:46px;background:#fff;color:var(--ink)}
-.ikili{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.secim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.secim button{font:800 17px "Baloo 2";border:2.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);padding:8px;min-height:46px;cursor:pointer}
-.secim button[aria-pressed=true]{background:var(--sari);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
-#davet{margin-top:14px;padding:12px 14px;border:2.5px dashed var(--ink);border-radius:14px;background:#fff;display:none}
-#davet.var{display:block}
-#davet b{font:800 30px "Baloo 2";letter-spacing:.12em;color:var(--vurgu)}
-#davet code{display:block;font:700 14px Nunito;overflow-wrap:anywhere;color:#6a5a48;margin:4px 0 10px}
-.adimlar{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.adimlar li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start}
-.adimlar li span{width:52px;height:52px;border-radius:50%;background:var(--sari);color:var(--ink);border:3px solid var(--ink);display:grid;place-items:center;font:800 24px "Baloo 2"}
-.adimlar h3{font-size:24px;color:var(--krem)}
-.adimlar p{margin:2px 0 0;color:#e8d8f0}
-/* sırada */
-.yakinda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
-.yk{border:3px dashed #6d5590;border-radius:20px;padding:16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;background:rgba(255,246,230,.04)}
-.yk svg{width:64px;height:64px}
-.yk h3{font-size:24px;color:var(--krem)}
-.yk p{margin:2px 0 6px;font-size:15px;color:#e8d8f0}
-.yk .et{background:transparent;color:var(--krem);border-color:#a48fc4}
-@media(max-width:600px){header nav{display:none}.sahne{min-height:620px}.sahne svg.cizim{min-height:0;height:290px}.sahne .yazi{padding-top:calc(76px + env(safe-area-inset-top))}}
-footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom));color:#c9b6dc;font-size:15px;border-top:3px solid #4d3866}
-footer .ic{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-footer svg{width:64px;height:52px}
-@media(prefers-reduced-motion:no-preference){.ucurtma{animation:salla 5s ease-in-out infinite;transform-origin:880px 120px}.kuyruk{animation:kuyruk 2.4s ease-in-out infinite}@keyframes salla{50%{transform:translate(10px,-8px) rotate(4deg)}}@keyframes kuyruk{50%{transform:rotate(-8deg)}}}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:6px}
+.marka{display:inline-flex;flex-direction:column;text-decoration:none;color:#fff;background:var(--emaye);border:2.5px solid var(--murekkep);border-radius:6px;overflow:hidden;box-shadow:3px 3px 0 var(--golge);transform:rotate(-2deg);font:800 19px/1 var(--tabela);font-variation-settings:"wdth" 78;text-transform:uppercase;letter-spacing:.03em;min-height:44px;justify-content:center}
+.marka i{display:block;height:7px;background:var(--domates);border-bottom:2px solid var(--murekkep)}
+.marka b{padding:7px 12px 8px}
+.ust nav{display:flex;align-items:center;gap:clamp(4px,1.6vw,22px)}
+.ust nav a{font-weight:700;text-decoration:none;padding:10px 6px;border-bottom:3px solid transparent}
+.ust nav a:hover{border-bottom-color:currentColor}
+.lamba{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 12px 6px 8px;background:transparent;border:2.5px solid var(--yazi);border-radius:8px;font-weight:700;font-size:15px;cursor:pointer}
+.lamba span.ampul{width:22px;height:22px;border-radius:50% 50% 46% 46%;border:2.5px solid var(--yazi);background:transparent;position:relative;flex:none;transition:background .3s,box-shadow .3s}
+.lamba span.ampul::after{content:"";position:absolute;left:50%;top:100%;width:10px;height:5px;margin-left:-5px;background:var(--yazi);border-radius:0 0 3px 3px}
+:root[data-gece] .lamba span.ampul{background:var(--sari);box-shadow:0 0 0 5px rgba(255,215,106,.25),0 0 22px 6px rgba(255,215,106,.55)}
+@media(max-width:700px){.ust nav a{display:none}}
+
+/* giriş: tabela */
+.giris{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);align-items:end;padding-top:clamp(74px,9vw,104px)}
+.tabela-yer{grid-column:1/span 8;position:relative;container-type:inline-size}
+.tabela{position:relative;background:linear-gradient(168deg,rgba(255,255,255,.13) 0 34%,rgba(255,255,255,0) 34.2%),var(--emaye);color:#fff;border:4px solid var(--murekkep);border-radius:14px;box-shadow:10px 10px 0 var(--golge);transform:rotate(-1.6deg);overflow:hidden}
+.tabela::before{content:"";position:absolute;inset:7px;border:3px solid rgba(255,255,255,.92);border-radius:7px;pointer-events:none}
+.tabela-mah{background:var(--domates);border-bottom:4px solid var(--murekkep);padding:14px 7cqw 9px;font:800 clamp(15px,3.3cqw,26px)/1 var(--tabela);font-variation-settings:"wdth" 80;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;gap:12px}
+.tabela h1{font:800 23.5cqw/.86 "Bricolage Grotesque","Mahalle Yedek Dar","Arial Narrow",Arial,sans-serif;font-variation-settings:"wdth" 75,"opsz" 96;text-transform:uppercase;letter-spacing:-.012em;padding:4.6cqw 7cqw 6cqw;text-shadow:.035em .035em 0 var(--emaye-koyu)}
+.vida{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9c0cc 45%,#6d7482);border:2px solid var(--murekkep);z-index:2}
+.vida.a{left:16px;bottom:16px}.vida.b{right:16px;bottom:16px}
+.pas{position:absolute;right:-6px;bottom:22%;width:44px;height:40px;z-index:2}
+/* Tekir */
+.tabela-yer{--kr:23%}
+.tekir{position:absolute;right:var(--kr);bottom:calc(100% - 78px);width:clamp(120px,27cqw,196px);z-index:3;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tekir svg{display:block;width:100%;height:auto;overflow:visible}
+.balon{position:absolute;right:calc(var(--kr) + clamp(110px,25cqw,184px));bottom:calc(100% + 10px);z-index:3;background:var(--kagit);color:var(--murekkep);border:3px solid var(--murekkep);border-radius:14px 14px 2px 14px;padding:6px 12px;font:400 20px/1.15 var(--el);max-width:min(210px,46cqw);opacity:0;transform:translateY(6px) scale(.9);transform-origin:100% 100%;transition:opacity .18s,transform .18s;pointer-events:none}
+.balon.var{opacity:1;transform:none}
+.giris-yazi{grid-column:9/-1;padding-bottom:10px}
+.giris-yazi p{font-size:clamp(18px,1.55vw,21px);line-height:1.42;font-weight:500;max-width:34ch}
+.giris-yazi p strong{font-weight:800}
+.dugmeler{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+/* düğme: emaye plaka */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:9px 20px 10px;font:800 19px/1.1 var(--tabela);font-variation-settings:"wdth" 88;text-decoration:none;color:var(--murekkep);background:var(--kagit);border:3px solid var(--murekkep);border-radius:9px;box-shadow:0 5px 0 var(--golge);cursor:pointer;transition:transform .09s,box-shadow .09s;-webkit-tap-highlight-color:transparent}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--golge)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--golge)}
+.btn.ana{background:var(--domates);color:#fff}
+.btn.sari{background:var(--sari)}
+
+/* ---------- sokak: kapı numaralı oyunlar ---------- */
+.sokak-bas{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:clamp(64px,9vw,120px)}
+.sokak-bas h2{font:800 clamp(34px,5.2vw,64px)/.95 var(--tabela);font-variation-settings:"wdth" 78;letter-spacing:-.01em}
+.duvar-yazi{font:400 clamp(22px,2.4vw,30px)/1.1 var(--el);transform:rotate(-3deg);color:var(--yazi-soluk);max-width:18ch;padding-bottom:6px}
+.duvar-yazi .g{display:none}
+:root[data-gece] .duvar-yazi .g{display:inline}:root[data-gece] .duvar-yazi .d{display:none}
+.sokak{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(28px,5vw,72px);row-gap:64px;align-items:start;margin-top:clamp(28px,4vw,44px)}
+.kapi{position:relative}
+.kapi+.kapi{margin-top:clamp(0px,7vw,96px)}
+.cerceve{display:block;position:relative;border:4px solid var(--murekkep);border-radius:6px;overflow:hidden;box-shadow:9px 9px 0 var(--golge);background:#3a2a1c;transition:transform .15s}
+.kapi:nth-child(1) .cerceve{transform:rotate(-1.1deg);aspect-ratio:8/5}
+.kapi:nth-child(2) .cerceve{transform:rotate(1.3deg);aspect-ratio:8/5.6}
+.kapi .cerceve:hover{transform:rotate(0) scale(1.012)}
+.cerceve img{width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.cerceve img.gece{position:absolute;inset:0;opacity:0}
+:root[data-gece] .cerceve img.gece{opacity:1}
+.kapi-ad{display:flex;align-items:center;gap:14px;margin-top:26px}
+.no{flex:none;display:grid;place-items:center;width:52px;height:52px;background:var(--emaye);color:#fff;border:3px solid var(--murekkep);border-radius:7px;box-shadow:inset 0 0 0 3px var(--emaye),inset 0 0 0 5px rgba(255,255,255,.9),3px 3px 0 var(--golge);font:800 27px/1 var(--tabela);transform:rotate(-4deg)}
+.kapi h3{font:800 clamp(46px,6.4vw,84px)/.9 var(--tabela);font-variation-settings:"wdth" 76,"opsz" 96;letter-spacing:-.015em}
+.kapi .anlat{margin-top:12px;font-size:18px;max-width:44ch}
+.kapi .kunye{margin-top:8px;font-weight:800;color:var(--domates-yazi)}
+:root:not([data-gece]) .kapi .kunye{color:#7a1f0c}
+
+/* ---------- bordür ---------- */
+.bordur{height:26px;border-block:4px solid var(--murekkep);background:repeating-linear-gradient(90deg,#d9d3c7 0 92px,var(--murekkep) 92px 95px,#c9c2b4 95px 190px,var(--murekkep) 190px 193px)}
+:root[data-gece] .bordur{filter:brightness(.55)}
+
+/* ---------- kaldırım ---------- */
+.kaldirim{--yazi:#fbf6ea;--odak:#ffd76a;color:var(--tebesir);background:var(--asfalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='80'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.045' stroke-width='2'%3E%3Crect x='3' y='3' width='58' height='34' rx='8'/%3E%3Crect x='67' y='3' width='58' height='34' rx='8'/%3E%3Crect x='-29' y='43' width='58' height='34' rx='8'/%3E%3Crect x='35' y='43' width='58' height='34' rx='8'/%3E%3Crect x='99' y='43' width='58' height='34' rx='8'/%3E%3C/g%3E%3C/svg%3E");padding-block:clamp(52px,7vw,96px) clamp(40px,5vw,64px);transition:background-color .5s}
+.kaldirim-ic{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(48px,6vw,88px);align-items:start}
+.kaldirim h2{font:400 clamp(40px,5.6vw,68px)/.95 var(--el);filter:url(#tebesir)}
+.kaldirim .alt{margin-top:12px;max-width:52ch;color:#e4ddcf}
+
+/* oda bileti */
+.bilet{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--kagit);color:var(--murekkep);border:3px solid var(--murekkep);border-radius:10px;box-shadow:9px 9px 0 rgba(0,0,0,.5);transform:rotate(-.8deg);--odak:#1c4fa1;--yazi:#2b2118}
+.bilet-govde{padding:18px 20px 20px}
+.bilet-bas{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:3px solid var(--murekkep);padding-bottom:8px;margin-bottom:4px}
+.bilet-bas b{font:800 26px/1 var(--tabela);font-variation-settings:"wdth" 78}
+.bilet-bas span{font:400 19px/1 var(--el);color:var(--domates-yazi)}
+:root[data-gece] .bilet-bas span{color:#b82c14}
+.bilet label,.bilet legend{display:block;font-weight:800;font-size:15px;margin:14px 0 6px;padding:0}
+.bilet fieldset{border:0;margin:0;padding:0}
+.alan{width:100%;min-height:50px;padding:8px 12px;background:#fff;color:var(--murekkep);border:3px solid var(--murekkep);border-radius:8px;font-weight:700;font-size:18px}
+.alan::placeholder{color:#8a7a66;font-weight:500}
+.secim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.secim label{margin:0;position:relative;display:flex;align-items:center;gap:9px;min-height:50px;padding:8px 12px;background:#fff;border:3px solid var(--murekkep);border-radius:8px;font:800 18px/1 var(--tabela);cursor:pointer;transition:transform .09s}
+.secim input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.secim label::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--murekkep);background:#fff}
+.secim label:has(input:checked){background:var(--sari);transform:rotate(-1.5deg)}
+.secim label:has(input:checked)::before{background:var(--murekkep);box-shadow:inset 0 0 0 3px var(--sari)}
+.secim label:has(input:focus-visible){outline:3px solid var(--odak);outline-offset:3px}
+.bilet-govde .btn{width:100%;margin-top:18px}
+.ufak{margin-top:14px;font-size:14px;line-height:1.4;color:#5f4f3c}
+.bilet-koca{position:relative;border-left:3px dashed var(--murekkep);background:#ffe9b3;border-radius:0 7px 7px 0;padding:18px 18px 20px;display:flex;flex-direction:column}
+.bilet-koca>span{font-weight:800;font-size:15px}
+.kod{display:flex;gap:6px;margin:8px 0 10px}
+.kod i{flex:1;max-width:54px;aspect-ratio:5/6;display:grid;place-items:center;border:3px dashed #b79f72;border-radius:6px;font:800 clamp(30px,4.2vw,40px)/1 var(--tabela);font-style:normal;color:var(--domates-yazi)}
+:root[data-gece] .kod i{color:#b82c14}
+.kod.var i{border:3px solid var(--murekkep);background:#fff}
+.bekle{font:400 20px/1.15 var(--el);color:#6b573a;margin-top:2px}
+#url{display:block;font:500 13px/1.35 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;color:#5f4f3c;margin-bottom:14px}
+.bilet-koca .btn{width:100%;min-height:48px;font-size:17px}
+.bilet-koca .btn+.btn{margin-top:12px}
+.bilet-koca [hidden]{display:none}
+/* kodla katıl */
+.katil{margin-top:44px}
+.katil h3{font:400 clamp(28px,3.4vw,36px)/1 var(--el);filter:url(#tebesir)}
+.katil-sira{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:10px;margin-top:12px;max-width:560px}
+.katil .alan{text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+.katil .alan::placeholder{letter-spacing:.04em;text-transform:none}
+.katil select.alan{letter-spacing:0;text-transform:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--murekkep) 50%),linear-gradient(135deg,var(--murekkep) 50%,transparent 50%);background-position:calc(100% - 19px) 21px,calc(100% - 12px) 21px;background-size:7px 7px;background-repeat:no-repeat;padding-right:34px}
+.uyari{min-height:1.4em;margin-top:8px;font:400 20px/1.2 var(--el);color:var(--sari)}
+
+/* sırada: tebeşir seksek */
+.sirada h2{font-size:clamp(34px,4.4vw,52px)}
+.seksek{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));transform:rotate(1.6deg);filter:drop-shadow(0 0 0 transparent)}
+.seksek li{position:relative;padding:14px 12px 16px 14px;min-height:132px}
+.seksek li::before{content:"";position:absolute;inset:-2px;border:4px solid var(--tebesir);border-radius:3px;opacity:.9;filter:url(#tebesir);pointer-events:none}
+.seksek li.tek{grid-column:2/span 2}
+.seksek li.cift{grid-column:span 2}
+.seksek .sayi{font:400 40px/.8 var(--el);float:right;margin-left:6px;filter:url(#tebesir)}
+.seksek li:nth-child(3n+1) .sayi{color:#ff9db0}.seksek li:nth-child(3n+2) .sayi{color:#9fd0ff}.seksek li:nth-child(3n) .sayi{color:var(--sari)}
+.seksek b{display:block;font:800 21px/1.05 var(--tabela);font-variation-settings:"wdth" 80}
+.seksek p{font-size:14.5px;line-height:1.32;margin-top:5px;color:#e4ddcf}
+.seksek small{display:block;font:400 18px/1 var(--el);margin-top:6px;color:#cfc6b4}
+.gok{grid-column:2/span 2;height:74px;position:relative;display:grid;place-items:end center;padding-bottom:8px;font:400 22px/1 var(--el);color:#cfc6b4}
+.seksek .gok::before{content:"";position:absolute;inset:-2px;border:4px solid var(--tebesir);border-bottom:0;border-radius:999px 999px 0 0;opacity:.9;filter:url(#tebesir)}
+
+footer{margin-top:clamp(56px,7vw,88px);padding-top:22px;padding-bottom:calc(8px + env(safe-area-inset-bottom));border-top:3px dashed rgba(251,246,234,.35);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;font-size:15px;color:#d9d1c1}
+footer nav{display:flex;gap:4px 18px;flex-wrap:wrap}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
+/* ---------- dar ekran ---------- */
+@media(max-width:900px){
+  .giris{display:block}
+  .giris-yazi{margin-top:34px;padding:0}
+  .giris-yazi p{max-width:40ch}
+  .sokak{grid-template-columns:minmax(0,1fr);row-gap:52px}
+  .kapi+.kapi{margin-top:0}
+  .kapi:nth-child(2){padding-left:clamp(0px,6vw,48px)}
+  .kaldirim-ic{grid-template-columns:minmax(0,1fr)}
+  .seksek{max-width:520px}
+}
+@media(max-width:560px){
+  .tabela{border-radius:10px;box-shadow:6px 6px 0 var(--golge)}
+  .tabela::before{inset:5px;border-width:2px}
+  .tabela-mah{padding-top:11px}
+  .tabela-mah span+span{display:none}
+  .vida{width:10px;height:10px}.vida.a{left:11px;bottom:11px}.vida.b{right:11px;bottom:11px}
+  .tabela-yer{--kr:7%}
+  .tekir{bottom:calc(100% - 52px)}
+  .cerceve{box-shadow:6px 6px 0 var(--golge)}
+  .dugmeler .btn{flex:1 1 auto}
+  .bilet{grid-template-columns:minmax(0,1fr);transform:rotate(-.5deg)}
+  .bilet-koca{border-left:0;border-top:3px dashed var(--murekkep);border-radius:0 0 7px 7px}
+  .katil-sira{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .katil-sira .btn{grid-column:1/-1}
+  .seksek{transform:rotate(.8deg)}
+  .seksek li{padding:11px 9px 13px 11px}
+  .seksek b{font-size:19px}
+  .seksek .sayi{font-size:34px}
+  .lamba{font-size:14px}
+}
+
+/* ---------- hareket ---------- */
+@media(prefers-reduced-motion:no-preference){
+  .kuyruk{transform-box:fill-box;transform-origin:20% 0;animation:kuyruk 3.2s ease-in-out infinite}
+  .goz{transform-box:fill-box;transform-origin:50% 50%;animation:kirp 5.5s infinite}
+  .tekir:hover .kuyruk,.tekir:focus-visible .kuyruk{animation-duration:.9s}
+  .tekir:active svg{transform:translateY(3px) scaleY(.97);transform-origin:50% 100%}
+  .kod.var i{animation:damga .32s cubic-bezier(.2,1.6,.4,1) both}
+  .kod.var i:nth-child(2){animation-delay:.09s}.kod.var i:nth-child(3){animation-delay:.18s}.kod.var i:nth-child(4){animation-delay:.27s}
+  @keyframes kuyruk{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-7deg)}}
+  @keyframes kirp{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+  @keyframes damga{0%{transform:scale(1.9) rotate(-9deg);opacity:0}100%{transform:none;opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
-<header class="ust"><div class="ic">
-  <a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="15" fill="#3a7bd5" stroke="#2b2118" stroke-width="3"/><path d="M9 20c6-6 12 6 22-2" stroke="#ffd76a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="15" cy="16" r="3" fill="#fff"/></svg>Mahalle</a>
-  <nav><a href="#oyunlar">Oyunlar</a><a href="#oda">Oda kur</a><a href="#sirada">Sırada</a></nav>
-</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="tebesir" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035 .6" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="k"/><feColorMatrix in="k" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
 
-<div class="sahne">
-  <div class="yazi ic">
-    <h1>Mahalle</h1>
-    <p class="alt">Arkadaşını çağır, oyun başlasın. Çocukluğun sokak oyunları, şimdi tarayıcıda.</p>
-    <div class="dugmeler"><a class="btn ana" href="#oyunlar">Oyun seç</a><a class="btn" href="#oda">Arkadaşlarla oyna</a></div>
-  </div>
-  <svg class="cizim" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="yol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e5a6e"/><stop offset="1" stop-color="#3b2850"/></linearGradient>
-      <radialGradient id="isik" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
-      <pattern id="tas" width="34" height="18" patternUnits="userSpaceOnUse"><rect width="34" height="18" fill="url(#yol)"/><ellipse cx="9" cy="5" rx="7.5" ry="3.6" fill="#8d7a88" opacity=".55"/><ellipse cx="26" cy="14" rx="7.5" ry="3.6" fill="#8d7a88" opacity=".55"/></pattern>
-    </defs>
-    <circle cx="190" cy="120" r="46" fill="#fff3c8" opacity=".9"/>
-    <!-- uçurtma -->
-    <g class="ucurtma"><path d="M880 70 L912 112 L880 160 L848 112 Z" fill="#ff5a3c" stroke="#2b2118" stroke-width="4"/><path d="M880 70 V160 M848 112 H912" stroke="#2b2118" stroke-width="2.5"/><path class="kuyruk" d="M880 160 q-14 24 4 44 q16 18 -2 40" stroke="#2b2118" stroke-width="2.5" fill="none"/><path d="M880 160 Q 760 260 640 300" stroke="#fff6e6" stroke-width="1.5" fill="none" opacity=".8"/></g>
-    <!-- bayrak ipi -->
-    <path d="M0 150 Q300 210 600 160 T1200 170" stroke="#2b2118" stroke-width="2" fill="none"/>
-    <g stroke="#2b2118" stroke-width="2">
-      <path d="M60 162 l14 26 l14 -22z" fill="#ff5a3c"/><path d="M160 180 l14 26 l14 -24z" fill="#ffd76a"/><path d="M260 192 l14 26 l14 -26z" fill="#3a7bd5"/><path d="M360 192 l14 26 l14 -26z" fill="#2fa36b"/><path d="M460 182 l14 26 l14 -24z" fill="#9b59d0"/><path d="M560 166 l14 26 l14 -22z" fill="#ff5a3c"/><path d="M700 156 l14 26 l14 -22z" fill="#ffd76a"/><path d="M800 162 l14 26 l14 -22z" fill="#3a7bd5"/><path d="M920 172 l14 26 l14 -22z" fill="#2fa36b"/><path d="M1040 172 l14 26 l14 -22z" fill="#9b59d0"/><path d="M1140 170 l14 26 l14 -22z" fill="#ff5a3c"/>
-    </g>
-    <!-- evler -->
-    <g stroke="#2b2118" stroke-width="4" stroke-linejoin="round">
-      <path d="M-10 240 H170 V370 H-10Z" fill="#f2c4a0"/><path d="M-20 244 L80 180 L180 244Z" fill="#c4553a"/>
-      <rect x="30" y="270" width="44" height="48" fill="#ffd98a"/><rect x="104" y="296" width="44" height="74" fill="#3a72b0"/>
-      <path d="M170 210 H400 V370 H170Z" fill="#f1dcbc"/><path d="M160 214 L285 140 L410 214Z" fill="#b84a34"/>
-      <rect x="196" y="242" width="50" height="54" fill="#ffd98a"/><rect x="316" y="242" width="50" height="54" fill="#6d8fb0"/><rect x="254" y="300" width="58" height="70" fill="#2fa36b"/>
-      <rect x="186" y="296" width="70" height="14" fill="#b5603e"/><circle cx="200" cy="292" r="7" fill="#e8303e"/><circle cx="220" cy="290" r="7" fill="#ff4f6d"/><circle cx="240" cy="292" r="7" fill="#e8303e"/>
-      <path d="M400 236 H600 V370 H400Z" fill="#cfe0c8"/><path d="M390 240 L500 168 L610 240Z" fill="#c4553a"/><rect x="560" y="150" width="22" height="50" fill="#9a8a80"/>
-      <rect x="426" y="262" width="46" height="50" fill="#ffd98a"/><rect x="528" y="262" width="46" height="50" fill="#ffd98a"/><rect x="474" y="300" width="52" height="70" fill="#9b59d0"/>
-      <path d="M800 220 H1020 V370 H800Z" fill="#f6d2a6"/><path d="M790 224 L910 150 L1030 224Z" fill="#b84a34"/>
-      <rect x="826" y="250" width="50" height="52" fill="#6d8fb0"/><rect x="944" y="250" width="50" height="52" fill="#ffd98a"/><rect x="880" y="298" width="58" height="72" fill="#e8505b"/>
-      <path d="M1020 250 H1210 V370 H1020Z" fill="#e5c6dc"/><path d="M1010 254 L1110 196 L1220 254Z" fill="#c4553a"/><rect x="1050" y="280" width="44" height="46" fill="#ffd98a"/><rect x="1124" y="296" width="44" height="74" fill="#3a72b0"/>
-    </g>
-    <!-- ağaç ve duvar -->
-    <rect x="600" y="318" width="200" height="52" fill="#a79a88" stroke="#2b2118" stroke-width="4"/>
-    <path d="M610 330 h40 M670 345 h50 M740 332 h40 M630 356 h60" stroke="#8a7d6c" stroke-width="3"/>
-    <rect x="690" y="230" width="18" height="90" fill="#7a5434" stroke="#2b2118" stroke-width="4"/>
-    <g fill="#4f9a3f" stroke="#2b2118" stroke-width="4"><circle cx="672" cy="224" r="36"/><circle cx="724" cy="214" r="40"/><circle cx="700" cy="186" r="34"/></g>
-    <!-- Tekir duvarda -->
-    <g transform="translate(748 290)" stroke="#2b2118" stroke-width="3">
-      <path d="M-4 28 q-24 -2 -20 -22" fill="none" stroke-width="5" stroke-linecap="round" class="kuyruk"/>
-      <ellipse cx="10" cy="14" rx="16" ry="18" fill="#a08a72"/><circle cx="10" cy="-8" r="13" fill="#a08a72"/>
-      <path d="M0 -16 l2 -12 l8 8z M20 -16 l-2 -12 l-8 8z" fill="#a08a72"/>
-      <path d="M2 8 h16 M0 16 h20" stroke="#5a4636" stroke-width="3"/>
-      <circle cx="5" cy="-9" r="2.5" fill="#2b2118" stroke="none"/><circle cx="15" cy="-9" r="2.5" fill="#2b2118" stroke="none"/>
-    </g>
-    <!-- sokak lambası -->
-    <ellipse cx="1000" cy="420" rx="160" ry="38" fill="url(#isik)"/>
-    <rect x="996" y="250" width="8" height="150" fill="#34343c" stroke="#2b2118" stroke-width="2"/><rect x="986" y="232" width="28" height="26" fill="#ffe2a0" stroke="#2b2118" stroke-width="3"/><path d="M982 232 l18 -12 l18 12z" fill="#34343c" stroke="#2b2118" stroke-width="3"/>
-    <!-- sokak -->
-    <rect x="-10" y="368" width="1220" height="100" fill="url(#tas)" stroke="#2b2118" stroke-width="4"/>
-    <!-- tebeşir daire ve misketler -->
-    <ellipse cx="330" cy="418" rx="110" ry="26" fill="none" stroke="#fff6e6" stroke-width="4" stroke-dasharray="40 6 60 4"/>
-    <g stroke="#2b2118" stroke-width="2.5"><circle cx="312" cy="416" r="8" fill="#ff5a3c"/><circle cx="330" cy="412" r="8" fill="#3a7bd5"/><circle cx="346" cy="420" r="8" fill="#ffd76a"/><circle cx="324" cy="426" r="8" fill="#2fa36b"/><circle cx="258" cy="432" r="11" fill="#f4f8ff"/></g>
-    <!-- seksek -->
-    <g fill="none" stroke="#fff6e6" stroke-width="3.5" opacity=".9"><rect x="560" y="404" width="44" height="30"/><rect x="604" y="404" width="44" height="30"/><rect x="648" y="390" width="44" height="30"/><rect x="648" y="420" width="44" height="30"/><rect x="692" y="404" width="44" height="30"/><path d="M736 404 q34 15 0 30"/></g>
-    <!-- çocuklar -->
-    <g stroke="#2b2118" stroke-width="3.5">
-      <g transform="translate(200 360)"><ellipse cx="0" cy="40" rx="20" ry="6" fill="#000" opacity=".2" stroke="none"/><rect x="-14" y="2" width="28" height="36" rx="12" fill="#e8505b"/><circle cx="0" cy="-12" r="15" fill="#f3c9a0"/><path d="M-15 -14 a15 15 0 0 1 30 0z" fill="#fff1d6"/></g>
-      <g transform="translate(430 362)"><ellipse cx="0" cy="40" rx="20" ry="6" fill="#000" opacity=".2" stroke="none"/><rect x="-14" y="2" width="28" height="36" rx="12" fill="#3d7dd8"/><circle cx="0" cy="-12" r="15" fill="#e0b088"/><path d="M-15 -14 a15 15 0 0 1 30 0z" fill="#ffc94a"/></g>
-      <g transform="translate(780 360)"><ellipse cx="0" cy="40" rx="20" ry="6" fill="#000" opacity=".2" stroke="none"/><rect x="-14" y="2" width="28" height="36" rx="12" fill="#9b59d0"/><circle cx="0" cy="-12" r="15" fill="#f3c9a0"/><path d="M-15 -14 a15 15 0 0 1 30 0z" fill="#7fe0c4"/><path d="M14 10 l22 -40" stroke-width="3"/></g>
-      <g transform="translate(1110 364)"><ellipse cx="0" cy="40" rx="20" ry="6" fill="#000" opacity=".2" stroke="none"/><rect x="-14" y="2" width="28" height="36" rx="12" fill="#2fa36b"/><circle cx="0" cy="-12" r="15" fill="#c98f66"/><path d="M-15 -14 a15 15 0 0 1 30 0z" fill="#ff8a3c"/></g>
-    </g>
-  </svg>
+<main>
+<div class="duvar">
+  <header class="ust ic">
+    <a class="marka" href="./" aria-label="Mahalle, ana sayfa"><i></i><b>Mahalle Sk.</b></a>
+    <nav aria-label="Sayfa içi">
+      <a href="#oyunlar">Oyunlar</a>
+      <a href="#oda">Oda kur</a>
+      <a href="#sirada">Sırada</a>
+      <button class="lamba" id="lamba" type="button" aria-pressed="false"><span class="ampul" aria-hidden="true"></span><span id="lambaYazi">Lambaları yak</span></button>
+    </nav>
+  </header>
+
+  <section class="giris ic" aria-labelledby="baslik">
+    <div class="tabela-yer">
+      <button class="tekir" id="tekir" type="button" aria-label="Tekir, mahallenin kedisi. Sev.">
+        <svg viewBox="0 0 200 196" aria-hidden="true">
+          <defs><clipPath id="oturak"><rect x="0" y="0" width="200" height="121"/></clipPath></defs>
+          <!-- kuyruk: tabelanın önüne sarkar -->
+          <g class="kuyruk">
+            <path d="M158 104 C184 108 188 142 176 166 C171 177 160 180 154 172" fill="none" stroke="#2b2118" stroke-width="21" stroke-linecap="round"/>
+            <path d="M158 104 C184 108 188 142 176 166 C171 177 160 180 154 172" fill="none" stroke="#a8927a" stroke-width="14" stroke-linecap="round"/>
+            <path d="M173 116 l10 -5 M178 134 l11 -1 M177 152 l10 4" stroke="#5e4b3b" stroke-width="5" stroke-linecap="round"/>
+            <path d="M162 170 C158 174 156 174 154 172" fill="none" stroke="#f1e5d0" stroke-width="13" stroke-linecap="round"/>
+          </g>
+          <g clip-path="url(#oturak)">
+            <path d="M34 124 C28 82 58 58 104 60 C146 62 172 88 166 124 Z" fill="#a8927a" stroke="#2b2118" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M126 68 q9 15 4 32 M143 78 q8 13 4 27 M156 94 q4 9 2 18" fill="none" stroke="#5e4b3b" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="82" cy="112" rx="25" ry="20" fill="#f1e5d0"/>
+          </g>
+          <!-- kulaklar -->
+          <path d="M44 46 L38 6 L72 26 Z" fill="#a8927a" stroke="#2b2118" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M112 46 L120 6 L86 26 Z" fill="#a8927a" stroke="#2b2118" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M47 34 L45 19 L58 27 Z M109 34 L113 19 L99 27 Z" fill="#f2a6a0"/>
+          <!-- kafa -->
+          <ellipse cx="78" cy="58" rx="42" ry="34" fill="#a8927a" stroke="#2b2118" stroke-width="7"/>
+          <path d="M78 27 v13 M65 29 l3 11 M91 29 l-3 11" stroke="#5e4b3b" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M39 56 h11 M41 68 l10 -3 M117 56 h-11 M115 68 l-10 -3" stroke="#5e4b3b" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="78" cy="74" rx="19" ry="13" fill="#f1e5d0"/>
+          <g class="goz"><ellipse cx="60" cy="56" rx="8" ry="9" fill="#dfe86a" stroke="#2b2118" stroke-width="3.5"/><ellipse cx="96" cy="56" rx="8" ry="9" fill="#dfe86a" stroke="#2b2118" stroke-width="3.5"/><ellipse cx="61" cy="57" rx="2.6" ry="6.5" fill="#2b2118"/><ellipse cx="95" cy="57" rx="2.6" ry="6.5" fill="#2b2118"/></g>
+          <path d="M50 46 q10 -5 19 1 M106 46 q-10 -5 -19 1" fill="none" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/>
+          <path d="M73 68 h10 l-5 6 z" fill="#e2776f" stroke="#2b2118" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M78 75 q-5 7 -11 2 M78 75 q5 7 11 2" fill="none" stroke="#2b2118" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M52 76 l-26 -4 M53 82 l-24 6 M104 76 l26 -4 M103 82 l24 6" stroke="#2b2118" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- patiler tabelanın kenarında -->
+          <g fill="#f1e5d0" stroke="#2b2118" stroke-width="6"><rect x="54" y="108" width="24" height="22" rx="11"/><rect x="88" y="108" width="24" height="22" rx="11"/></g>
+          <path d="M62 122 v6 M70 122 v6 M96 122 v6 M104 122 v6" stroke="#2b2118" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <span class="balon" id="balon" role="status"></span>
+      <div class="tabela">
+        <p class="tabela-mah"><span>Çocukluk Mah.</span><span>No: 1-8</span></p>
+        <h1 id="baslik">Aşağı gel,<br>oyun var.</h1>
+        <span class="vida a"></span><span class="vida b"></span>
+      </div>
+    </div>
+    <div class="giris-yazi">
+      <p>Misket, saklambaç ve sokakta ne oynadıysak, tarayıcıda. <strong>İndirme yok, üyelik yok.</strong> Kodu gruba at, mahalle toplansın.</p>
+      <div class="dugmeler">
+        <a class="btn ana" href="#oda">Oda kur</a>
+        <a class="btn" href="#katil">Kodum var</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="oyunlar" class="ic" aria-labelledby="oyunBas">
+    <div class="sokak-bas">
+      <h2 id="oyunBas">Şimdilik iki kapı açık.</h2>
+      <p class="duvar-yazi"><span class="d">Lambalar yanana kadar izin var.</span><span class="g">Lambalar yandı. Hadi bir el daha.</span></p>
+    </div>
+    <div class="sokak">
+      <article class="kapi">
+        <a class="cerceve" href="misket/" aria-label="Misket oyununu aç">
+          <img src="resim/misket.jpg" alt="Toprak zeminde tebeşir daire, içinde renkli cam misketler" width="800" height="500">
+          <img class="gece" src="resim/misket-gece.jpg" alt="" width="800" height="500" loading="lazy">
+        </a>
+        <div class="kapi-ad"><span class="no" aria-hidden="true">1</span><h3>Misket</h3></div>
+        <p class="anlat">Toprağa tebeşirle bir daire, içine cam misketler. Atıcını geri çek, bırak. Daireden ne çıkardıysan senin, ütülen ağlamasın.</p>
+        <p class="kunye">2 ya da 4 kişi. Beş dakika kadar. Sırayla atılır.</p>
+        <div class="dugmeler"><a class="btn ana" href="misket/">Oyna</a><a class="btn" href="#oda" data-oyun="misket">Misket odası kur</a></div>
+      </article>
+      <article class="kapi">
+        <a class="cerceve" href="sobe/" aria-label="Sobe oyununu aç">
+          <img src="resim/sobe.jpg" alt="Çalıların arasında saklanan kırmızı bereli çocuk" width="800" height="475">
+          <img class="gece" src="resim/sobe-gece.jpg" alt="" width="800" height="475" loading="lazy">
+        </a>
+        <div class="kapi-ad"><span class="no" aria-hidden="true">2</span><h3>Sobe!</h3></div>
+        <p class="anlat">Ebe sayarken çalının arkasına sin. O uzaklaşınca ocağa koş ve bağır. Ebe sana çıktıysa hepsini tek tek bulacaksın.</p>
+        <p class="kunye">4 ile 12 kişi arası. Dört dakika kadar. Herkes aynı anda.</p>
+        <div class="dugmeler"><a class="btn ana" href="sobe/">Oyna</a><a class="btn" href="#oda" data-oyun="sobe">Sobe odası kur</a></div>
+      </article>
+    </div>
+  </section>
 </div>
 
-<section id="oyunlar"><div class="ic">
-  <h2 class="bas2">Oyunlar</h2>
-  <p>Hepsi tarayıcıda açılır, indirme ya da hesap yok. Telefonda dokunarak, bilgisayarda fareyle oynanır.</p>
-  <div class="oyunlar">
-    <article class="kart">
-      <div class="resim"><img src="resim/misket.jpg" alt="Tebeşir dairede renkli cam misketler" loading="lazy" width="800" height="500"><img class="gece" src="resim/misket-gece.jpg" alt="" loading="lazy" width="800" height="500"></div>
-      <div class="govde">
-        <h3>Misket</h3>
-        <div class="etiketler"><span class="et k">2 ya da 4 kişi</span><span class="et">5 dk</span><span class="et">Sırayla</span></div>
-        <p>Kaldırımda tebeşir bir daire, içinde cam misketler. Atıcını geri çek, bırak, dışarı fırlattıkların senin.</p>
-        <div class="dugmeler"><a class="btn ana" href="misket/">Oyna</a><a class="btn" href="#oda" data-oyun="misket">Oda kur</a></div>
-      </div>
-    </article>
-    <article class="kart">
-      <div class="resim"><img src="resim/sobe.jpg" alt="Akşamüstü bahçede saklambaç" loading="lazy" width="800" height="475"><img class="gece" src="resim/sobe-gece.jpg" alt="" loading="lazy" width="800" height="475"></div>
-      <div class="govde">
-        <h3>Sobe!</h3>
-        <div class="etiketler"><span class="et k">4-12 kişi</span><span class="et">4 dk</span><span class="et">Gerçek zamanlı</span></div>
-        <p>Ebe sayarken çalılara saklan, onu atlatıp ocağa koş. Ya da ebe ol, herkesi bul ve sobele.</p>
-        <div class="dugmeler"><a class="btn ana" href="sobe/">Oyna</a><a class="btn" href="#oda" data-oyun="sobe">Oda kur</a></div>
-      </div>
-    </article>
-  </div>
-</div></section>
+<div class="bordur" aria-hidden="true"></div>
 
-<section id="oda" class="oda"><div class="ic">
-  <div>
-    <h2 class="bas2">Arkadaşlarını çağır</h2>
-    <p>Sunucu yok, kayıt yok. Bir oda kodu al, bağlantıyı gönder, herkes aynı sokakta buluşsun.</p>
-    <ol class="adimlar">
-      <li><span>1</span><div><h3>Oyunu seç</h3><p>Misket ya da Sobe. Boş kalan yerlere mahallenin çocukları (bilgisayar) oturur.</p></div></li>
-      <li><span>2</span><div><h3>Bağlantıyı gönder</h3><p>Kod ya da davet bağlantısı WhatsApp'ta, mesajda, nerede istersen.</p></div></li>
-      <li><span>3</span><div><h3>Odaya gir</h3><p>Herkes gelince odayı kuran "Başlat" der.</p></div></li>
-    </ol>
-  </div>
-  <div class="odaKart">
-    <label for="ad">Adın</label>
-    <input id="ad" maxlength="14" autocomplete="nickname" placeholder="Adın">
-    <label>Oyun</label>
-    <div class="secim" id="oyunSec"><button type="button" data-v="misket" aria-pressed="true">Misket</button><button type="button" data-v="sobe" aria-pressed="false">Sobe!</button></div>
-    <button class="btn ana" id="kur" type="button" style="width:100%;margin-top:16px">Oda kur</button>
-    <div id="davet" role="status">
-      Oda kodu: <b id="kod"></b>
-      <code id="url"></code>
-      <div class="ikili"><button class="btn" id="kopya" type="button">Bağlantıyı kopyala</button><a class="btn ana" id="gir" href="#">Odaya gir</a></div>
+<div class="kaldirim">
+  <div class="ic">
+    <div class="kaldirim-ic">
+      <section id="oda" aria-labelledby="odaBas">
+        <h2 id="odaBas">Oda kur, kodu yolla.</h2>
+        <p class="alt">Herkes kendi telefonundan girer. Kişi eksikse boş yerlere mahallenin çocukları oturur; onlar bilgisayar, ama belli etmezler.</p>
+
+        <form class="bilet" id="bilet" autocomplete="off">
+          <div class="bilet-govde">
+            <p class="bilet-bas"><b>Oda bileti</b><span>tek gidiş</span></p>
+            <label for="ad">Adın</label>
+            <input class="alan" id="ad" maxlength="14" autocomplete="nickname" placeholder="Sokakta sana ne derler?">
+            <fieldset>
+              <legend>Hangi oyun?</legend>
+              <div class="secim" id="oyunSec">
+                <label><input type="radio" name="oyun" value="misket" checked>Misket</label>
+                <label><input type="radio" name="oyun" value="sobe">Sobe!</label>
+              </div>
+            </fieldset>
+            <button class="btn ana" id="kur" type="submit">Oda kur</button>
+            <p class="ufak">Annen çağırana kadar geçerlidir. Odayı kuran “Başlat”a basınca oyun başlar.</p>
+          </div>
+          <div class="bilet-koca" id="davet" role="status" aria-live="polite">
+            <span>Oda kodu</span>
+            <div class="kod" id="kod" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <span class="gizli" id="kodOku"></span>
+            <p class="bekle" id="bekle">Biletini kes, kod buraya basılır.</p>
+            <code id="url" hidden></code>
+            <button class="btn sari" id="kopya" type="button" hidden>Bağlantıyı kopyala</button>
+            <a class="btn ana" id="gir" href="#" hidden>Odaya gir</a>
+          </div>
+        </form>
+
+        <form class="katil" id="katil" autocomplete="off">
+          <h3><label for="katilKod">Kod sende mi? Yaz, gir.</label></h3>
+          <div class="katil-sira">
+            <input class="alan" id="katilKod" maxlength="6" autocapitalize="characters" spellcheck="false" placeholder="ör. TKR7" aria-describedby="uyari">
+            <select class="alan" id="katilOyun" aria-label="Hangi oyunun odası"><option value="misket">Misket</option><option value="sobe">Sobe!</option></select>
+            <button class="btn sari" type="submit">Katıl</button>
+          </div>
+          <p class="uyari" id="uyari" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="sirada" class="sirada" aria-labelledby="siraBas">
+        <h2 id="siraBas">Tebeşirle çizdik, sırada bunlar var.</h2>
+        <p class="alt">Kapı numaraları ayrıldı. Hepsi aynı oda koduyla, 2 ya da 4 kişilik gelecek.</p>
+        <ol class="seksek" start="3">
+          <li class="gok" aria-hidden="true">gök</li>
+          <li class="tek"><span class="sayi" aria-hidden="true">3</span><b>Seksek</b><p>Taşı at, tek ayak sek, çizgiye basma.</p><small>1-4 kişi</small></li>
+          <li class="cift"><span class="sayi" aria-hidden="true">4</span><b>Dokuz Taş</b><p>Üç taşı yan yana diz, rakibin taşını al.</p><small>2 kişi</small></li>
+          <li class="cift"><span class="sayi" aria-hidden="true">5</span><b>Mendil Kapmaca</b><p>Mendili kap, yakalanmadan çizgine dön.</p><small>4 kişi</small></li>
+          <li class="tek"><span class="sayi" aria-hidden="true">6</span><b>Uçurtma</b><p>Rüzgârı oku, ipinle rakibin ipini kes.</p><small>2-4 kişi</small></li>
+          <li class="cift"><span class="sayi" aria-hidden="true">7</span><b>Yakan Top</b><p>Ortadaysan kaç. Topu tutarsan can senin.</p><small>4 kişi</small></li>
+          <li class="cift"><span class="sayi" aria-hidden="true">8</span><b>Çelik Çomak</b><p>Çeliği havalandır, vur, en uzağa yolla.</p><small>2 kişi</small></li>
+        </ol>
+      </section>
     </div>
-    <label for="katilKod">Kodun var mı?</label>
-    <div class="ikili"><input id="katilKod" maxlength="6" autocapitalize="characters" placeholder="ör. KEDI"><button class="btn" id="katil" type="button">Katıl</button></div>
+
+    <footer>
+      <span>Mahalle. Lambalar yanınca herkes evine.</span>
+      <nav aria-label="Alt"><a href="misket/">Misket</a><a href="sobe/">Sobe!</a><a href="#baslik">Yukarı çık</a></nav>
+    </footer>
   </div>
-</div></section>
-
-<section id="sirada"><div class="ic">
-  <h2 class="bas2">Sırada</h2>
-  <p>Mahallede çocukken oynadıklarımız. Hepsi 2 ya da 4 kişiyle, aynı arayüzle gelecek.</p>
-  <div class="yakinda" id="yakinda"></div>
-</div></section>
-
-<footer><div class="ic">
-  <svg viewBox="0 0 64 52" aria-hidden="true"><g stroke="#2b2118" stroke-width="2.5"><ellipse cx="28" cy="34" rx="15" ry="15" fill="#a08a72"/><circle cx="28" cy="14" r="11" fill="#a08a72"/><path d="M19 8 l2 -10 l7 7z M37 8 l-2 -10 l-7 7z" fill="#a08a72"/><path d="M42 44 q16 0 12 -18" fill="none" stroke-width="5" stroke-linecap="round"/></g><circle cx="24" cy="13" r="2" fill="#2b2118"/><circle cx="32" cy="13" r="2" fill="#2b2118"/></svg>
-  <span>Mahalle. Tekir seni bekliyor.</span>
-  <span>Sobe! · Misket</span>
-</div></footer>
+</div>
+</main>
 
 <script>
 {
 const $ = s => document.querySelector(s);
-const SIRADA = [
-  ['Seksek', '1-4 kişi', 'Taşı kareye at, tek ayak sek, çizgiye basma. Sırayla, rekor kovalamalı.', 'seksek'],
-  ['Dokuz Taş', '2 kişi', 'Üç taşı yan yana diz, rakibin taşını al. Bahçe duvarında tebeşirle.', 'dokuz'],
-  ['Mendil Kapmaca', '4 kişi', 'İki takım, ortada bir mendil. Kap ve kaç, yakalanmadan çizgine dön.', 'mendil'],
-  ['Uçurtma', '2-4 kişi', 'Çatılardan uçurtma uçur, rüzgârı oku, ipinle rakibin ipini kes.', 'ucurtma'],
-  ['Yakan Top', '4 kişi', 'Ortadakiler kaçar, kenardakiler atar. Topu tutan can kazanır.', 'top'],
-  ['Çelik Çomak', '2 kişi', 'Çeliği çomakla havaya kaldır, vur, en uzağa gönder.', 'celik']
-];
-const IKON = {
-  seksek: '<g fill="none" stroke="#fff6e6" stroke-width="3"><rect x="22" y="44" width="20" height="16"/><rect x="12" y="28" width="20" height="16"/><rect x="32" y="28" width="20" height="16"/><rect x="22" y="12" width="20" height="16"/></g><circle cx="42" cy="20" r="5" fill="#ffd76a" stroke="#2b2118" stroke-width="2"/>',
-  dokuz: '<g fill="none" stroke="#fff6e6" stroke-width="2.5"><rect x="6" y="6" width="52" height="52"/><rect x="16" y="16" width="32" height="32"/><rect x="26" y="26" width="12" height="12"/><path d="M32 6v20M32 38v20M6 32h20M38 32h20"/></g><circle cx="6" cy="6" r="5" fill="#ff5a3c" stroke="#2b2118" stroke-width="2"/><circle cx="32" cy="16" r="5" fill="#3a7bd5" stroke="#2b2118" stroke-width="2"/><circle cx="58" cy="58" r="5" fill="#ff5a3c" stroke="#2b2118" stroke-width="2"/>',
-  mendil: '<path d="M32 8 v14" stroke="#fff6e6" stroke-width="3"/><path d="M20 22 h24 l-4 22 l-8 -6 l-8 6 z" fill="#ff5a3c" stroke="#2b2118" stroke-width="2.5"/><path d="M4 58 h56" stroke="#fff6e6" stroke-width="3" stroke-dasharray="6 4"/>',
-  ucurtma: '<path d="M32 4 L50 26 L32 50 L14 26 Z" fill="#ffd76a" stroke="#2b2118" stroke-width="2.5"/><path d="M32 4V50M14 26H50" stroke="#2b2118" stroke-width="2"/><path d="M32 50 q-8 6 2 10" stroke="#fff6e6" stroke-width="2" fill="none"/>',
-  top: '<circle cx="32" cy="32" r="22" fill="#e8505b" stroke="#2b2118" stroke-width="3"/><path d="M12 24 q20 10 40 0 M12 40 q20 -10 40 0" stroke="#fff6e6" stroke-width="3" fill="none"/>',
-  celik: '<rect x="6" y="36" width="44" height="8" rx="4" fill="#c98f5a" stroke="#2b2118" stroke-width="2.5" transform="rotate(-20 28 40)"/><rect x="36" y="12" width="20" height="7" rx="3.5" fill="#e0b47a" stroke="#2b2118" stroke-width="2.5" transform="rotate(30 46 15)"/>'
+const kok = document.documentElement;
+const sakla = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const oku = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+// lambalar: gündüz / ay ışığı
+const lamba = $('#lamba');
+const gece = ac => {
+  kok.toggleAttribute('data-gece', ac);
+  lamba.setAttribute('aria-pressed', String(ac));
+  $('#lambaYazi').textContent = ac ? 'Gündüz olsun' : 'Lambaları yak';
+  document.querySelector('meta[name=theme-color]').content = ac ? '#19213f' : '#f2c24f';
 };
-$('#yakinda').innerHTML = SIRADA.map(([ad, kisi, metin, ik]) => `<div class="yk"><svg viewBox="0 0 64 64" aria-hidden="true">${IKON[ik]}</svg><div><h3>${ad}</h3><p>${metin}</p><span class="et">${kisi}</span></div></div>`).join('');
+gece(oku('mahalle-gece') === '1');
+lamba.addEventListener('click', () => { const ac = !kok.hasAttribute('data-gece'); gece(ac); sakla('mahalle-gece', ac ? '1' : null); });
+
+// Tekir
+const LAF = ['Miyav.', 'Ebe sensin.', 'Misketlere ben dokunmadım.', 'Kodu at, geliyorum.', 'Bakkalın önündeyim.', 'Mırr.'];
+let lafNo = 0, lafSure;
+$('#tekir').addEventListener('click', () => {
+  const b = $('#balon'); b.textContent = LAF[lafNo++ % LAF.length]; b.classList.add('var');
+  clearTimeout(lafSure); lafSure = setTimeout(() => b.classList.remove('var'), 2200);
+});
 
 // ortak oyuncu adı (oyunlar da buradan okur)
 const ad = $('#ad');
-try { ad.value = localStorage.getItem('mahalle-ad') || ''; } catch (e) {}
-const adKaydet = () => { try { const v = ad.value.trim().slice(0, 14); if (v) localStorage.setItem('mahalle-ad', v); } catch (e) {} };
+ad.value = oku('mahalle-ad') || '';
+const adKaydet = () => { const v = ad.value.trim().slice(0, 14); if (v) sakla('mahalle-ad', v); };
 ad.addEventListener('change', adKaydet);
 
-let oyun = 'misket';
-const sec = v => { oyun = v; document.querySelectorAll('#oyunSec button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))); $('#davet').classList.remove('var'); };
-$('#oyunSec').addEventListener('click', e => { const b = e.target.closest('button'); if (b) sec(b.dataset.v); });
+// oda bileti
+const seciliOyun = () => document.querySelector('#oyunSec input:checked').value;
+const kodUret = () => { const h = 'ABCDEFGHJKMNPRSTUVYZ23456789'; let s = ''; for (let i = 0; i < 4; i++) s += h[(Math.random() * h.length) | 0]; return s; };
+const adres = (oyun, kod) => new URL(oyun + '/?oda=' + kod, location.href).href;
+const kutular = [...document.querySelectorAll('#kod i')];
+const paylasVar = typeof navigator.share === 'function';
+const kopyaYazi = paylasVar ? 'Bağlantıyı paylaş' : 'Bağlantıyı kopyala';
+$('#kopya').textContent = kopyaYazi;
+
+const biletiSifirla = () => {
+  $('#kod').classList.remove('var'); kutular.forEach(k => k.textContent = '');
+  $('#kodOku').textContent = ''; $('#bekle').hidden = false;
+  $('#url').hidden = $('#kopya').hidden = $('#gir').hidden = true;
+  $('#kur').textContent = 'Oda kur';
+};
+const sec = v => { const r = document.querySelector('#oyunSec input[value="' + v + '"]'); if (r && !r.checked) { r.checked = true; biletiSifirla(); } $('#katilOyun').value = v; };
+$('#oyunSec').addEventListener('change', () => { biletiSifirla(); $('#katilOyun').value = seciliOyun(); });
 document.querySelectorAll('[data-oyun]').forEach(a => a.addEventListener('click', () => sec(a.dataset.oyun)));
 
-const kodUret = () => { const h = 'ABCDEFGHJKMNPRSTUVYZ23456789'; let s = ''; for (let i = 0; i < 4; i++) s += h[(Math.random() * h.length) | 0]; return s; };
-const adres = kod => new URL(oyun + '/?oda=' + kod, location.href).href;
-$('#kur').addEventListener('click', () => {
-  adKaydet(); const kod = kodUret(), url = adres(kod);
-  $('#kod').textContent = kod; $('#url').textContent = url; $('#gir').href = url; $('#davet').classList.add('var');
+$('#bilet').addEventListener('submit', e => {
+  e.preventDefault(); adKaydet();
+  const oyun = seciliOyun(), kod = kodUret(), url = adres(oyun, kod);
+  $('#kod').classList.remove('var'); void $('#kod').offsetWidth;
+  kutular.forEach((k, i) => k.textContent = kod[i]);
+  $('#kod').classList.add('var');
+  $('#kodOku').textContent = (oyun === 'sobe' ? 'Sobe' : 'Misket') + ' odası kuruldu. Kod: ' + kod.split('').join(' ');
+  $('#url').textContent = url; $('#gir').href = url;
+  $('#bekle').hidden = true; $('#url').hidden = $('#kopya').hidden = $('#gir').hidden = false;
+  $('#kopya').textContent = kopyaYazi; $('#kur').textContent = 'Başka kod ver';
 });
 $('#kopya').addEventListener('click', async () => {
-  const url = $('#url').textContent, b = $('#kopya');
-  try { if (navigator.share) { await navigator.share({ title: 'Mahalle', text: 'Oyun odama gel: ' + $('#kod').textContent, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(url); b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = 'Bağlantıyı kopyala', 1800); } catch (e) { b.textContent = 'Bağlantıyı elle kopyala'; }
+  const url = $('#url').textContent, b = $('#kopya'), kod = kutular.map(k => k.textContent).join('');
+  if (paylasVar) {
+    try { await navigator.share({ title: 'Mahalle', text: 'Aşağı gel, oyun var. Oda kodu: ' + kod, url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = kopyaYazi, 1800); }
+  catch (e) { b.textContent = 'Kopyalanamadı, bağlantıya basılı tut'; }
 });
 $('#gir').addEventListener('click', adKaydet);
-$('#katil').addEventListener('click', () => {
+
+// kodla katıl
+$('#katilKod').addEventListener('input', () => { $('#uyari').textContent = ''; });
+$('#katil').addEventListener('submit', e => {
+  e.preventDefault();
   const kod = $('#katilKod').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-  if (kod.length < 3) { $('#katilKod').focus(); return; }
-  adKaydet(); location.href = adres(kod);
+  if (kod.length < 3) { $('#uyari').textContent = 'Kod dört harf olur. Arkadaşına bir daha sor.'; $('#katilKod').focus(); return; }
+  adKaydet(); location.href = adres($('#katilOyun').value, kod);
 });
-$('#katilKod').addEventListener('keydown', e => { if (e.key === 'Enter') $('#katil').click(); });
 }
 </script>
 </body>

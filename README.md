@@ -1,6 +1,6 @@
 # Mahalle — arkadaşlarla tarayıcı oyunları
 
-Ana sayfa (`index.html`) oyun merkezidir: oyun kartları, oda kurma ve sıradaki oyunlar. Oyunlar alt adreslerde: `sobe/`, `misket/`. Oyuncu adı `localStorage` `mahalle-ad` anahtarında ortaktır.
+Ana sayfa (`index.html`) oyun merkezidir: sokak tabelası temalı giriş, oyunlar, oda bileti ve sıradaki oyunlar (seksek çizimi). Tasarım gerekçesi ve oyun menülerini hizalama kuralları: `TASARIM.md`. Oyunlar alt adreslerde: `sobe/`, `misket/`. Oyuncu adı `localStorage` `mahalle-ad` anahtarında ortaktır.
 
 ## Sobe! (`sobe/`) — tarayıcıda saklambaç
 
