@@ -13,3 +13,8 @@ Akşamüstü bir mahalle bahçesinde üç boyutlu saklambaç. Tek dosyalık bir 
 GitHub Pages: *Settings → Pages → Deploy from a branch → `main` / root*. Derleme adımı yok.
 
 Yerelde denemek için herhangi bir statik sunucu yeter: `npx http-server .`
+
+## Misket! (`misket/`)
+
+Mahalle kaldırımında 2 ya da 4 kişilik misket. Atıcı misketi geri çekip bırak, dairedeki misketleri dışarı fırlat; en çok toplayan kazanır.
+Bilgisayara karşı, aynı cihazda sırayla ya da oda koduyla çevrimiçi (Sobe ile aynı Trystero altyapısı). Adres: `/misket/`.
