@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f2c24f">
 <title>Mahalle: aşağı gel, oyun var</title>
 <meta name="description" content="Misket, saklambaç ve sokakta ne oynadıysak, tarayıcıda. İndirme yok, üyelik yok. Kodu gruba at, mahalle toplansın.">
-<meta name="claude:search" content="Mahalle, çocuklukta sokakta oynanan oyunların tarayıcıda arkadaşlarla oynanan üç boyutlu hâllerini toplayan bir oyun merkezi. Saklambaç (Sobe) ve misket şimdiden oynanıyor; seksek, dokuz taş, mendil kapmaca, uçurtma, yakan top, çelik çomak sırada. Hardal sarısı duvarda emaye sokak tabelası, kapı numaralı oyunlar, oda bileti ve kaldırıma tebeşirle çizilmiş seksek. Party games, multiplayer browser games.">
+<meta name="claude:search" content="Mahalle, çocuklukta sokakta oynanan oyunların tarayıcıda arkadaşlarla oynanan üç boyutlu hâllerini toplayan bir oyun merkezi. Saklambaç (Sobe), misket, seksek, dokuz taş, mendil kapmaca, uçurtma, yakan top ve çelik çomak oynanıyor. Hardal sarısı duvarda emaye sokak tabelası, kapı numaralı oyunlar, oda bileti ve kaldırıma tebeşirle çizilmiş seksek. Party games, multiplayer browser games.">
 <meta property="og:title" content="Mahalle: aşağı gel, oyun var">
 <meta property="og:description" content="Misket, saklambaç ve sokakta ne oynadıysak. Kodu gruba at, mahalle toplansın.">
 <meta property="og:image" content="resim/misket.jpg">
@@ -141,7 +141,7 @@ button,input,select{font:inherit;color:inherit}
 .alan{width:100%;min-height:50px;padding:8px 12px;background:#fff;color:var(--murekkep);border:3px solid var(--murekkep);border-radius:8px;font-weight:700;font-size:18px}
 .alan::placeholder{color:#8a7a66;font-weight:500}
 .secim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.secim label{margin:0;position:relative;display:flex;align-items:center;gap:9px;min-height:50px;padding:8px 12px;background:#fff;border:3px solid var(--murekkep);border-radius:8px;font:800 18px/1 var(--tabela);cursor:pointer;transition:transform .09s}
+.secim label{margin:0;position:relative;display:flex;align-items:center;gap:9px;min-height:48px;padding:8px 10px;background:#fff;border:3px solid var(--murekkep);border-radius:8px;font:800 17px/1.05 var(--tabela);cursor:pointer;transition:transform .09s}
 .secim input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .secim label::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--murekkep);background:#fff}
 .secim label:has(input:checked){background:var(--sari);transform:rotate(-1.5deg)}
@@ -180,6 +180,9 @@ button,input,select{font:inherit;color:inherit}
 .seksek li:nth-child(3n+1) .sayi{color:#ff9db0}.seksek li:nth-child(3n+2) .sayi{color:#9fd0ff}.seksek li:nth-child(3n) .sayi{color:var(--sari)}
 .seksek b{display:block;font:800 21px/1.05 var(--tabela);font-variation-settings:"wdth" 80}
 .seksek p{font-size:14.5px;line-height:1.32;margin-top:5px;color:#e4ddcf}
+.seksek li:has(a){padding:0}
+.seksek a{display:block;color:inherit;text-decoration:none;padding:14px 12px 16px 14px;min-height:132px;border-radius:3px;transition:background .15s,transform .09s}
+.seksek a:hover,.seksek a:focus-visible{background:rgba(255,246,230,.08)}.seksek a:active{transform:scale(.97)}
 .seksek small{display:block;font:400 18px/1 var(--el);margin-top:6px;color:#cfc6b4}
 .gok{grid-column:2/span 2;height:74px;position:relative;display:grid;place-items:end center;padding-bottom:8px;font:400 22px/1 var(--el);color:#cfc6b4}
 .seksek .gok::before{content:"";position:absolute;inset:-2px;border:4px solid var(--tebesir);border-bottom:0;border-radius:999px 999px 0 0;opacity:.9;filter:url(#tebesir)}
@@ -215,6 +218,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
   .katil-sira .btn{grid-column:1/-1}
   .seksek{transform:rotate(.8deg)}
   .seksek li{padding:11px 9px 13px 11px}
+  .seksek a{padding:11px 9px 13px 11px}
   .seksek b{font-size:19px}
   .seksek .sayi{font-size:34px}
   .lamba{font-size:14px}
@@ -307,7 +311,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 
   <section id="oyunlar" class="ic" aria-labelledby="oyunBas">
     <div class="sokak-bas">
-      <h2 id="oyunBas">Şimdilik iki kapı açık.</h2>
+      <h2 id="oyunBas">Mahallenin iki büyük kapısı.</h2>
       <p class="duvar-yazi"><span class="d">Lambalar yanana kadar izin var.</span><span class="g">Lambalar yandı. Hadi bir el daha.</span></p>
     </div>
     <div class="sokak">
@@ -354,6 +358,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
               <div class="secim" id="oyunSec">
                 <label><input type="radio" name="oyun" value="misket" checked>Misket</label>
                 <label><input type="radio" name="oyun" value="sobe">Sobe!</label>
+                <label><input type="radio" name="oyun" value="seksek">Seksek</label>
+                <label><input type="radio" name="oyun" value="dokuz-tas">Dokuz Taş</label>
+                <label><input type="radio" name="oyun" value="mendil">Mendil Kapmaca</label>
+                <label><input type="radio" name="oyun" value="ucurtma">Uçurtma</label>
+                <label><input type="radio" name="oyun" value="yakan-top">Yakan Top</label>
+                <label><input type="radio" name="oyun" value="celik-comak">Çelik Çomak</label>
               </div>
             </fieldset>
             <button class="btn ana" id="kur" type="submit">Oda kur</button>
@@ -374,7 +384,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
           <h3><label for="katilKod">Kod sende mi? Yaz, gir.</label></h3>
           <div class="katil-sira">
             <input class="alan" id="katilKod" maxlength="6" autocapitalize="characters" spellcheck="false" placeholder="ör. TKR7" aria-describedby="uyari">
-            <select class="alan" id="katilOyun" aria-label="Hangi oyunun odası"><option value="misket">Misket</option><option value="sobe">Sobe!</option></select>
+            <select class="alan" id="katilOyun" aria-label="Hangi oyunun odası"><option value="misket">Misket</option><option value="sobe">Sobe!</option><option value="seksek">Seksek</option><option value="dokuz-tas">Dokuz Taş</option><option value="mendil">Mendil Kapmaca</option><option value="ucurtma">Uçurtma</option><option value="yakan-top">Yakan Top</option><option value="celik-comak">Çelik Çomak</option></select>
             <button class="btn sari" type="submit">Katıl</button>
           </div>
           <p class="uyari" id="uyari" role="alert"></p>
@@ -382,23 +392,23 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
       </section>
 
       <section id="sirada" class="sirada" aria-labelledby="siraBas">
-        <h2 id="siraBas">Tebeşirle çizdik, sırada bunlar var.</h2>
-        <p class="alt">Kapı numaraları ayrıldı. Hepsi aynı oda koduyla, 2 ya da 4 kişilik gelecek.</p>
+        <h2 id="siraBas">Kaldırımda altı oyun daha.</h2>
+        <p class="alt">Tebeşirle çizdik, hepsi açık. Kutuya bas, oyuna gir. Oda kodu burada da geçer.</p>
         <ol class="seksek" start="3">
           <li class="gok" aria-hidden="true">gök</li>
-          <li class="tek"><span class="sayi" aria-hidden="true">3</span><b>Seksek</b><p>Taşı at, tek ayak sek, çizgiye basma.</p><small>1-4 kişi</small></li>
-          <li class="cift"><span class="sayi" aria-hidden="true">4</span><b>Dokuz Taş</b><p>Üç taşı yan yana diz, rakibin taşını al.</p><small>2 kişi</small></li>
-          <li class="cift"><span class="sayi" aria-hidden="true">5</span><b>Mendil Kapmaca</b><p>Mendili kap, yakalanmadan çizgine dön.</p><small>4 kişi</small></li>
-          <li class="tek"><span class="sayi" aria-hidden="true">6</span><b>Uçurtma</b><p>Rüzgârı oku, ipinle rakibin ipini kes.</p><small>2-4 kişi</small></li>
-          <li class="cift"><span class="sayi" aria-hidden="true">7</span><b>Yakan Top</b><p>Ortadaysan kaç. Topu tutarsan can senin.</p><small>4 kişi</small></li>
-          <li class="cift"><span class="sayi" aria-hidden="true">8</span><b>Çelik Çomak</b><p>Çeliği havalandır, vur, en uzağa yolla.</p><small>2 kişi</small></li>
+          <li class="tek"><a href="seksek/"><span class="sayi" aria-hidden="true">3</span><b>Seksek</b><p>Taşı at, tek ayak sek, çizgiye basma.</p><small>2-4 kişi · oyna →</small></a></li>
+          <li class="cift"><a href="dokuz-tas/"><span class="sayi" aria-hidden="true">4</span><b>Dokuz Taş</b><p>Üç taşı yan yana diz, rakibin taşını al.</p><small>2 kişi · oyna →</small></a></li>
+          <li class="cift"><a href="mendil/"><span class="sayi" aria-hidden="true">5</span><b>Mendil Kapmaca</b><p>Mendili kap, yakalanmadan çizgine dön.</p><small>2 ya da 4 kişi · oyna →</small></a></li>
+          <li class="tek"><a href="ucurtma/"><span class="sayi" aria-hidden="true">6</span><b>Uçurtma</b><p>Rüzgârı oku, ipinle rakibin ipini kes.</p><small>2-4 kişi · oyna →</small></a></li>
+          <li class="cift"><a href="yakan-top/"><span class="sayi" aria-hidden="true">7</span><b>Yakan Top</b><p>Ortadaysan kaç. Topu tutarsan can senin.</p><small>2 ya da 4 kişi · oyna →</small></a></li>
+          <li class="cift"><a href="celik-comak/"><span class="sayi" aria-hidden="true">8</span><b>Çelik Çomak</b><p>Çeliği havalandır, vur, en uzağa yolla.</p><small>2 ya da 4 kişi · oyna →</small></a></li>
         </ol>
       </section>
     </div>
 
     <footer>
       <span>Mahalle. Lambalar yanınca herkes evine.</span>
-      <nav aria-label="Alt"><a href="misket/">Misket</a><a href="sobe/">Sobe!</a><a href="#baslik">Yukarı çık</a></nav>
+      <nav aria-label="Alt"><a href="misket/">Misket</a><a href="sobe/">Sobe!</a><a href="#sirada">Diğer oyunlar</a><a href="#baslik">Yukarı çık</a></nav>
     </footer>
   </div>
 </div>

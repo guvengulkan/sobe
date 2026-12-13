@@ -22,3 +22,14 @@ Yerelde denemek için herhangi bir statik sunucu yeter: `npx http-server .`
 
 Mahalle kaldırımında 2 ya da 4 kişilik misket. Atıcı misketi geri çekip bırak, dairedeki misketleri dışarı fırlat; en çok toplayan kazanır.
 Bilgisayara karşı, aynı cihazda sırayla ya da oda koduyla çevrimiçi (Sobe ile aynı Trystero altyapısı). Adres: `/misket/`.
+
+## Diğer oyunlar
+
+Hepsi tek dosya (`<klasör>/index.html`), aynı altyapı (three.js, son işlem stilleri, oda kodu / Trystero) ve `TASARIM.md` menü dili:
+
+- `seksek/` Seksek, 2-4 kişi, sırayla (taş atma + ritimle sekme)
+- `dokuz-tas/` Dokuz Taş, 2 kişi, sırayla
+- `mendil/` Mendil Kapmaca, 1'e 1 ya da 2'ye 2, gerçek zamanlı
+- `ucurtma/` Uçurtma, 2-4 kişi, gerçek zamanlı ip kesme
+- `yakan-top/` Yakan Top, 2 ya da 4 kişi, gerçek zamanlı
+- `celik-comak/` Çelik Çomak, 2 ya da 4 kişi, sırayla
