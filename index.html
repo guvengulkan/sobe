@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f2c24f">
 <title>Mahalle: aşağı gel, oyun var</title>
-<meta name="description" content="Misket, saklambaç ve sokakta ne oynadıysak, tarayıcıda. İndirme yok, üyelik yok. Kodu gruba at, mahalle toplansın.">
+<meta name="description" content="Misket, saklambaç, seksek, yakan top ve sokakta ne oynadıysak, tarayıcıda. İndirme yok, üyelik yok. Kodu gruba at, mahalle toplansın.">
 <meta name="claude:search" content="Mahalle, çocuklukta sokakta oynanan oyunların tarayıcıda arkadaşlarla oynanan üç boyutlu hâllerini toplayan bir oyun merkezi. Saklambaç (Sobe), misket, seksek, dokuz taş, mendil kapmaca, uçurtma, yakan top ve çelik çomak oynanıyor. Hardal sarısı duvarda emaye sokak tabelası, kapı numaralı oyunlar, oda bileti ve kaldırıma tebeşirle çizilmiş seksek. Party games, multiplayer browser games.">
 <meta property="og:title" content="Mahalle: aşağı gel, oyun var">
 <meta property="og:description" content="Misket, saklambaç ve sokakta ne oynadıysak. Kodu gruba at, mahalle toplansın.">
@@ -102,12 +102,17 @@ button,input,select{font:inherit;color:inherit}
 .duvar-yazi{font:400 clamp(22px,2.4vw,30px)/1.1 var(--el);transform:rotate(-3deg);color:var(--yazi-soluk);max-width:18ch;padding-bottom:6px}
 .duvar-yazi .g{display:none}
 :root[data-gece] .duvar-yazi .g{display:inline}:root[data-gece] .duvar-yazi .d{display:none}
-.sokak{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(28px,5vw,72px);row-gap:64px;align-items:start;margin-top:clamp(28px,4vw,44px)}
-.kapi{position:relative}
-.kapi+.kapi{margin-top:clamp(0px,7vw,96px)}
+.sokak{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:0;row-gap:64px;align-items:start;margin-top:clamp(28px,4vw,44px)}
+.kapi{position:relative;grid-column:span 7}
+.kapi:nth-child(4n+2),.kapi:nth-child(4n+3){grid-column:span 5}
+.kapi:nth-child(even){margin-top:clamp(0px,7vw,96px);padding-left:clamp(14px,2.5vw,36px)}
+.kapi:nth-child(odd){padding-right:clamp(14px,2.5vw,36px)}
 .cerceve{display:block;position:relative;border:4px solid var(--murekkep);border-radius:6px;overflow:hidden;box-shadow:9px 9px 0 var(--golge);background:#3a2a1c;transition:transform .15s}
-.kapi:nth-child(1) .cerceve{transform:rotate(-1.1deg);aspect-ratio:8/5}
-.kapi:nth-child(2) .cerceve{transform:rotate(1.3deg);aspect-ratio:8/5.6}
+.kapi .cerceve{aspect-ratio:8/5}
+.kapi:nth-child(4n+1) .cerceve{transform:rotate(-1.1deg)}
+.kapi:nth-child(4n+2) .cerceve{transform:rotate(1.3deg);aspect-ratio:8/5.6}
+.kapi:nth-child(4n+3) .cerceve{transform:rotate(.9deg);aspect-ratio:8/5.6}
+.kapi:nth-child(4n) .cerceve{transform:rotate(-1.4deg)}
 .kapi .cerceve:hover{transform:rotate(0) scale(1.012)}
 .cerceve img{width:100%;height:100%;object-fit:cover;transition:opacity .6s}
 .cerceve img.gece{position:absolute;inset:0;opacity:0}
@@ -205,8 +210,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
   .giris-yazi{margin-top:34px;padding:0}
   .giris-yazi p{max-width:40ch}
   .sokak{grid-template-columns:minmax(0,1fr);row-gap:52px}
-  .kapi+.kapi{margin-top:0}
-  .kapi:nth-child(2){padding-left:clamp(0px,6vw,48px)}
+  .kapi,.kapi:nth-child(4n+2),.kapi:nth-child(4n+3){grid-column:1/-1}
+  .kapi:nth-child(even){margin-top:0;padding-left:clamp(0px,6vw,48px)}
+  .kapi:nth-child(odd){padding-right:0}
   .kaldirim-ic{grid-template-columns:minmax(0,1fr)}
   .seksek{max-width:520px}
 }
@@ -260,7 +266,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
     <nav aria-label="Sayfa içi">
       <a href="#oyunlar">Oyunlar</a>
       <a href="#oda">Oda kur</a>
-      <a href="#sirada">Sırada</a>
+      <a href="#sirada">Yakında</a>
       <a href="karakter/">Kılığın</a>
       <button class="lamba" id="lamba" type="button" aria-pressed="false"><span class="ampul" aria-hidden="true"></span><span id="lambaYazi">Lambaları yak</span></button>
     </nav>
@@ -320,7 +326,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 
   <section id="oyunlar" class="ic" aria-labelledby="oyunBas">
     <div class="sokak-bas">
-      <h2 id="oyunBas">Mahallenin iki büyük kapısı.</h2>
+      <h2 id="oyunBas">Mahallede sekiz kapı açık.</h2>
       <p class="duvar-yazi"><span class="d">Lambalar yanana kadar izin var.</span><span class="g">Lambalar yandı. Hadi bir el daha.</span></p>
     </div>
     <div class="sokak">
@@ -343,6 +349,66 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
         <p class="anlat">Ebe sayarken çalının arkasına sin. O uzaklaşınca ocağa koş ve bağır. Ebe sana çıktıysa hepsini tek tek bulacaksın.</p>
         <p class="kunye">4 ile 12 kişi arası. Dört dakika kadar. Herkes aynı anda.</p>
         <div class="dugmeler"><a class="btn ana" href="sobe/">Oyna</a><a class="btn" href="#oda" data-oyun="sobe">Sobe odası kur</a></div>
+      </article>
+      <article class="kapi">
+        <a class="cerceve" href="seksek/" aria-label="Seksek oyununu aç">
+          <img src="resim/seksek.jpg" alt="Tebeşirle çizilmiş seksek, başında sırasını bekleyen çocuklar" width="800" height="500" loading="lazy">
+          <img class="gece" src="resim/seksek-gece.jpg" alt="" width="800" height="500" loading="lazy">
+        </a>
+        <div class="kapi-ad"><span class="no" aria-hidden="true">3</span><h3>Seksek</h3></div>
+        <p class="anlat">Kaldırıma tebeşirle sekiz kutu, ucunda gök. Taşını at, ona basmadan tek ayak üstünde sek, dönerken taşını al. Çizgiye basan sırasını verir.</p>
+        <p class="kunye">2 ile 4 kişi. Beş dakika kadar. Sırayla sekilir.</p>
+        <div class="dugmeler"><a class="btn ana" href="seksek/">Oyna</a><a class="btn" href="#oda" data-oyun="seksek">Seksek odası kur</a></div>
+      </article>
+      <article class="kapi">
+        <a class="cerceve" href="dokuz-tas/" aria-label="Dokuz Taş oyununu aç">
+          <img src="resim/dokuz-tas.jpg" alt="Taşa çizilmiş dokuz taş tahtası, yanında beyaz ve siyah çakıllar" width="800" height="500" loading="lazy">
+          <img class="gece" src="resim/dokuz-tas-gece.jpg" alt="" width="800" height="500" loading="lazy">
+        </a>
+        <div class="kapi-ad"><span class="no" aria-hidden="true">4</span><h3>Dokuz Taş</h3></div>
+        <p class="anlat">Kapı önü taşına tahta çizilir, herkes dokuz çakılını dizer. Üçünü bir çizgiye getirdin mi rakibin bir taşını alırsın. İki taşa düşen kaybeder.</p>
+        <p class="kunye">2 kişi. Beş dakika kadar. Sırayla oynanır.</p>
+        <div class="dugmeler"><a class="btn ana" href="dokuz-tas/">Oyna</a><a class="btn" href="#oda" data-oyun="dokuz-tas">Dokuz Taş odası kur</a></div>
+      </article>
+      <article class="kapi">
+        <a class="cerceve" href="mendil/" aria-label="Mendil Kapmaca oyununu aç">
+          <img src="resim/mendil.jpg" alt="Sokak ortasında mendile uzanan iki çocuk, arkada renkli evler" width="800" height="500" loading="lazy">
+          <img class="gece" src="resim/mendil-gece.jpg" alt="" width="800" height="500" loading="lazy">
+        </a>
+        <div class="kapi-ad"><span class="no" aria-hidden="true">5</span><h3>Mendil Kapmaca</h3></div>
+        <p class="anlat">Hakem numaranı okuyunca ortaya koş, mendili kap, ebelenmeden çizgine dön. Kapmadan orta çizgiyi geçen sayıyı karşıya verir.</p>
+        <p class="kunye">1'e 1 ya da 2'ye 2. Üç dakika kadar. Herkes aynı anda.</p>
+        <div class="dugmeler"><a class="btn ana" href="mendil/">Oyna</a><a class="btn" href="#oda" data-oyun="mendil">Mendil Kapmaca odası kur</a></div>
+      </article>
+      <article class="kapi">
+        <a class="cerceve" href="ucurtma/" aria-label="Uçurtma oyununu aç">
+          <img src="resim/ucurtma.jpg" alt="Gün batımında damdan uçurulan dört renkli uçurtma" width="800" height="500" loading="lazy">
+          <img class="gece" src="resim/ucurtma-gece.jpg" alt="" width="800" height="500" loading="lazy">
+        </a>
+        <div class="kapi-ad"><span class="no" aria-hidden="true">6</span><h3>Uçurtma</h3></div>
+        <p class="anlat">Damdan uçurtma salarsın. İpini çek, hızlan, rakibin ipinin üstünden geç; yavaş kalanın ipi kopar. Gökte son kalan turu alır.</p>
+        <p class="kunye">2 ile 4 kişi. Beş dakika kadar. Herkes aynı anda.</p>
+        <div class="dugmeler"><a class="btn ana" href="ucurtma/">Oyna</a><a class="btn" href="#oda" data-oyun="ucurtma">Uçurtma odası kur</a></div>
+      </article>
+      <article class="kapi">
+        <a class="cerceve" href="yakan-top/" aria-label="Yakan Top oyununu aç">
+          <img src="resim/yakan-top.jpg" alt="Tebeşir dikdörtgenin içinde kaçan çocuklar, kenarda topu tutan ebe" width="800" height="500" loading="lazy">
+          <img class="gece" src="resim/yakan-top-gece.jpg" alt="" width="800" height="500" loading="lazy">
+        </a>
+        <div class="kapi-ad"><span class="no" aria-hidden="true">7</span><h3>Yakan Top</h3></div>
+        <p class="anlat">İki uçta ebeler, ortada tebeşir çizgisinin içinde kaçanlar. Top değerse yandın; havada tutarsan bir can senin. Herkes sırayla ebe olur.</p>
+        <p class="kunye">2 ya da 4 kişi. Beş dakika kadar. Herkes aynı anda.</p>
+        <div class="dugmeler"><a class="btn ana" href="yakan-top/">Oyna</a><a class="btn" href="#oda" data-oyun="yakan-top">Yakan Top odası kur</a></div>
+      </article>
+      <article class="kapi">
+        <a class="cerceve" href="celik-comak/" aria-label="Çelik Çomak oyununu aç">
+          <img src="resim/celik-comak.jpg" alt="Arsada çomağını kaldırmış çocuk, uzakta tutmayı bekleyenler" width="800" height="500" loading="lazy">
+          <img class="gece" src="resim/celik-comak-gece.jpg" alt="" width="800" height="500" loading="lazy">
+        </a>
+        <div class="kapi-ad"><span class="no" aria-hidden="true">8</span><h3>Çelik Çomak</h3></div>
+        <p class="anlat">Çeliği çomakla havalandır, düşmeden vur. Ne kadar uzağa giderse o kadar sayı. Karşı taraf havada tutarsa sıra onlara geçer.</p>
+        <p class="kunye">2 kişi ya da 2'ye 2. Beş dakika kadar. Sırayla vurulur.</p>
+        <div class="dugmeler"><a class="btn ana" href="celik-comak/">Oyna</a><a class="btn" href="#oda" data-oyun="celik-comak">Çelik Çomak odası kur</a></div>
       </article>
     </div>
   </section>
@@ -405,23 +471,25 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
       </section>
 
       <section id="sirada" class="sirada" aria-labelledby="siraBas">
-        <h2 id="siraBas">Kaldırımda altı oyun daha.</h2>
-        <p class="alt">Tebeşirle çizdik, hepsi açık. Kutuya bas, oyuna gir. Oda kodu burada da geçer.</p>
-        <ol class="seksek" start="3">
+        <h2 id="siraBas">Kaldırımda sırasını bekleyenler.</h2>
+        <p class="alt">Tebeşirle yerlerini ayırdık. Sokakta ne oynadıysak sırayla buraya gelecek.</p>
+        <ol class="seksek" start="9">
           <li class="gok" aria-hidden="true">gök</li>
-          <li class="tek"><a href="seksek/"><span class="sayi" aria-hidden="true">3</span><b>Seksek</b><p>Taşı at, tek ayak sek, çizgiye basma.</p><small>2-4 kişi · oyna →</small></a></li>
-          <li class="cift"><a href="dokuz-tas/"><span class="sayi" aria-hidden="true">4</span><b>Dokuz Taş</b><p>Üç taşı yan yana diz, rakibin taşını al.</p><small>2 kişi · oyna →</small></a></li>
-          <li class="cift"><a href="mendil/"><span class="sayi" aria-hidden="true">5</span><b>Mendil Kapmaca</b><p>Mendili kap, yakalanmadan çizgine dön.</p><small>2 ya da 4 kişi · oyna →</small></a></li>
-          <li class="tek"><a href="ucurtma/"><span class="sayi" aria-hidden="true">6</span><b>Uçurtma</b><p>Rüzgârı oku, ipinle rakibin ipini kes.</p><small>2-4 kişi · oyna →</small></a></li>
-          <li class="cift"><a href="yakan-top/"><span class="sayi" aria-hidden="true">7</span><b>Yakan Top</b><p>Ortadaysan kaç. Topu tutarsan can senin.</p><small>2 ya da 4 kişi · oyna →</small></a></li>
-          <li class="cift"><a href="celik-comak/"><span class="sayi" aria-hidden="true">8</span><b>Çelik Çomak</b><p>Çeliği havalandır, vur, en uzağa yolla.</p><small>2 ya da 4 kişi · oyna →</small></a></li>
+          <li class="tek"><span class="sayi" aria-hidden="true">9</span><b>Beştaş</b><p>Beş taşı havaya at, yere düşmeden yerdekini kap.</p><small>2-4 kişi · yakında</small></li>
+          <li class="cift"><span class="sayi" aria-hidden="true">10</span><b>Körebe</b><p>Gözün bağlı, sesleri kovala. Tuttuğunu tanı.</p><small>4 kişi · yakında</small></li>
+          <li class="cift"><span class="sayi" aria-hidden="true">11</span><b>Birdirbir</b><p>Eğilenin üstünden sırayla atla, tekerlemeyi şaşırma.</p><small>2-4 kişi · yakında</small></li>
+          <li class="tek"><span class="sayi" aria-hidden="true">12</span><b>Uzun Eşek</b><p>Bir takım eğilir, öbürü üstüne atlar. Çöken kaybeder.</p><small>2'ye 2 · yakında</small></li>
+          <li class="cift"><span class="sayi" aria-hidden="true">13</span><b>İp Atlama</b><p>İki kişi çevirir, biri girer. Tekerleme bitmeden takılma.</p><small>3-4 kişi · yakında</small></li>
+          <li class="cift"><span class="sayi" aria-hidden="true">14</span><b>Yağ Satarım</b><p>Mendili birinin arkasına bırak, halka dönmeden kaç.</p><small>4 kişi · yakında</small></li>
+          <li class="tek"><span class="sayi" aria-hidden="true">15</span><b>Topaç</b><p>Sicimi sar, fırlat. En uzun dönen topaç kazanır.</p><small>2-4 kişi · yakında</small></li>
+          <li class="tek"><span class="sayi" aria-hidden="true">16</span><b>Bezirganbaşı</b><p>Kapının altından geçen yakalanır, sonunda halat çekilir.</p><small>4 kişi · yakında</small></li>
         </ol>
       </section>
     </div>
 
     <footer>
       <span>Mahalle. Lambalar yanınca herkes evine.</span>
-      <nav aria-label="Alt"><a href="misket/">Misket</a><a href="sobe/">Sobe!</a><a href="#sirada">Diğer oyunlar</a><a href="#baslik">Yukarı çık</a></nav>
+      <nav aria-label="Alt"><a href="misket/">Misket</a><a href="sobe/">Sobe!</a><a href="#oyunlar">Bütün oyunlar</a><a href="#sirada">Yakında</a><a href="#baslik">Yukarı çık</a></nav>
     </footer>
   </div>
 </div>
