@@ -480,6 +480,7 @@ export function cocukYap(THREE, kar, secenek = {}) {
 
 // ---------------- İki boyutlu vesikalık (three'siz) ----------------
 const hex = n => '#' + n.toString(16).padStart(6, '0');
+let portreSayac = 0;
 export function portreSVG(kar, secenek = {}) {
   const k = karakterDuzelt(kar), R = karakterRenkleri(k), M = '#2b2118';
   const ten = hex(R.ten), sac = hex(R.sac), bas = hex(R.bas), ust = hex(R.ust), aks = hex(R.aksan), alt = hex(R.alt);
@@ -493,7 +494,8 @@ export function portreSVG(kar, secenek = {}) {
   else if (k.desen === 'forma') des = `<path d="M30 74v30M50 74v30M70 74v30" stroke="${aks}" stroke-width="9"/>`;
   else if (k.desen === 'puantiye') des = `<g fill="${aks}"><circle cx="30" cy="86" r="3.2"/><circle cx="50" cy="92" r="3.2"/><circle cx="70" cy="86" r="3.2"/><circle cx="40" cy="99" r="3.2"/><circle cx="62" cy="99" r="3.2"/></g>`;
   else if (k.desen === 'tulum') des = `<path d="M36 74v12h28v-12M34 86h32v20h-32z" fill="${alt}"/><circle cx="38.5" cy="89" r="1.8" fill="${aks}"/><circle cx="61.5" cy="89" r="1.8" fill="${aks}"/>`;
-  govde = `<clipPath id="pg"><path d="M16 104c0-20 12-31 34-31s34 11 34 31z"/></clipPath><path d="M16 104c0-20 12-31 34-31s34 11 34 31z" fill="${ust}"/><g clip-path="url(#pg)">${des}</g><path d="M16 104c0-20 12-31 34-31s34 11 34 31" fill="none" ${cz}/>`;
+  const pid = 'pg' + (++portreSayac);
+  govde = `<clipPath id="${pid}"><path d="M16 104c0-20 12-31 34-31s34 11 34 31z"/></clipPath><path d="M16 104c0-20 12-31 34-31s34 11 34 31z" fill="${ust}"/><g clip-path="url(#${pid})">${des}</g><path d="M16 104c0-20 12-31 34-31s34 11 34 31" fill="none" ${cz}/>`;
   if (k.aksesuar.includes('atki')) boyun = `<path d="M28 72q22 10 44 0l2 8q-24 11 -48 0z" fill="${bas}" ${cz}/><path d="M58 78l10 -2l3 18l-11 2z" fill="${bas}" ${cz}/>`;
   // saç arkası
   if (k.sac === 'kut') arka = `<path d="M21 46c0-22 58-22 58 0v20q0 8 -8 8h-42q-8 0 -8 -8z" fill="${sac}" ${cz}/>`;
