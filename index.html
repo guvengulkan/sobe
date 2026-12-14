@@ -136,6 +136,14 @@ button,input,select{font:inherit;color:inherit}
 .bilet-bas b{font:800 26px/1 var(--tabela);font-variation-settings:"wdth" 78}
 .bilet-bas span{font:400 19px/1 var(--el);color:var(--domates-yazi)}
 :root[data-gece] .bilet-bas span{color:#b82c14}
+.kimlik{display:flex;align-items:center;gap:15px;margin:16px 0 2px}
+.vesika{flex:none;display:block;width:66px;aspect-ratio:100/104;background:#1c4fa1;border:3px solid var(--murekkep);border-radius:4px;box-shadow:3px 3px 0 var(--murekkep);transform:rotate(-3.5deg);overflow:hidden;transition:transform .12s}
+.vesika:hover{transform:rotate(0) scale(1.05)}
+.vesika img,.vesika svg{display:block;width:100%;height:100%;object-fit:cover}
+.vesika.bos{background:#fff;border-style:dashed;box-shadow:none;display:grid;place-items:center;font:400 40px/1 var(--el);color:#b79f72;text-decoration:none}
+.kimlik p{line-height:1.25}
+.kimlik b{display:block;font:800 20px/1.1 var(--tabela);font-variation-settings:"wdth" 84;overflow-wrap:anywhere}
+.kimlik p a{display:inline-flex;align-items:center;min-height:36px;font-weight:700;font-size:15.5px;color:var(--emaye-koyu)}
 .bilet label,.bilet legend{display:block;font-weight:800;font-size:15px;margin:14px 0 6px;padding:0}
 .bilet fieldset{border:0;margin:0;padding:0}
 .alan{width:100%;min-height:50px;padding:8px 12px;background:#fff;color:var(--murekkep);border:3px solid var(--murekkep);border-radius:8px;font-weight:700;font-size:18px}
@@ -253,6 +261,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
       <a href="#oyunlar">Oyunlar</a>
       <a href="#oda">Oda kur</a>
       <a href="#sirada">Sırada</a>
+      <a href="karakter/">Kılığın</a>
       <button class="lamba" id="lamba" type="button" aria-pressed="false"><span class="ampul" aria-hidden="true"></span><span id="lambaYazi">Lambaları yak</span></button>
     </nav>
   </header>
@@ -351,6 +360,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
         <form class="bilet" id="bilet" autocomplete="off">
           <div class="bilet-govde">
             <p class="bilet-bas"><b>Oda bileti</b><span>tek gidiş</span></p>
+            <div class="kimlik">
+              <a class="vesika bos" id="vesika" href="karakter/" aria-label="Foto Mahalle'ye git, kılığını seç">?</a>
+              <p><b id="kimAd">Yüzünü daha görmedik.</b><a href="karakter/" id="kimGit">Foto Mahalle'ye uğra, kılığını seç</a></p>
+            </div>
             <label for="ad">Adın</label>
             <input class="alan" id="ad" maxlength="14" autocomplete="nickname" placeholder="Sokakta sana ne derler?">
             <fieldset>
@@ -445,6 +458,20 @@ const ad = $('#ad');
 ad.value = oku('mahalle-ad') || '';
 const adKaydet = () => { const v = ad.value.trim().slice(0, 14); if (v) sakla('mahalle-ad', v); };
 ad.addEventListener('change', adKaydet);
+
+// kimlik: Foto Mahalle'de (karakter/) seçilen kılığın vesikalığı
+let kimlikVar = false;
+const kimlikAd = () => { if (kimlikVar) $('#kimAd').textContent = ad.value.trim() ? 'Bu sensin, ' + ad.value.trim().slice(0, 14) + '.' : 'Bu sensin.'; };
+ad.addEventListener('input', kimlikAd);
+import('./ortak/karakter.js').then(K => {
+  if (!K.karakterVarMi()) return;
+  const kar = K.karakterOku(), kod = K.karakterKodla(kar), v = $('#vesika'), resim = oku('mahalle-karakter-resim') || '';
+  v.classList.remove('bos'); v.setAttribute('aria-label', 'Vesikalığın. Kılığını değiştirmek için Foto Mahalle\'ye git');
+  // Foto Mahalle'nin çektiği fotoğraf bu kılığa aitse onu as; değilse aynı veriden çizilen vesikalık
+  if (resim.startsWith(kod + '|data:image/')) { const im = new Image(); im.alt = ''; im.src = resim.slice(kod.length + 1); v.replaceChildren(im); }
+  else v.innerHTML = K.portreSVG(kar);
+  kimlikVar = true; kimlikAd(); $('#kimGit').textContent = 'Kılığını değiştir';
+}).catch(() => {});
 
 // oda bileti
 const seciliOyun = () => document.querySelector('#oyunSec input:checked').value;
