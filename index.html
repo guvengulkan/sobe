@@ -80,9 +80,9 @@ button,input,select{font:inherit;color:inherit}
 .pas{position:absolute;right:-6px;bottom:22%;width:44px;height:40px;z-index:2}
 /* Tekir */
 .tabela-yer{--kr:23%}
-.tekir{position:absolute;right:var(--kr);bottom:calc(100% - 78px);width:clamp(120px,27cqw,196px);z-index:3;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tekir{position:absolute;right:var(--kr);bottom:calc(100% - 80px);width:clamp(132px,29cqw,214px);z-index:3;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tekir svg{display:block;width:100%;height:auto;overflow:visible}
-.balon{position:absolute;right:calc(var(--kr) + clamp(110px,25cqw,184px));bottom:calc(100% + 10px);z-index:3;background:var(--kagit);color:var(--murekkep);border:3px solid var(--murekkep);border-radius:14px 14px 2px 14px;padding:6px 12px;font:400 20px/1.15 var(--el);max-width:min(210px,46cqw);opacity:0;transform:translateY(6px) scale(.9);transform-origin:100% 100%;transition:opacity .18s,transform .18s;pointer-events:none}
+.balon{position:absolute;right:calc(var(--kr) + clamp(118px,27cqw,200px));bottom:calc(100% + 10px);z-index:3;background:var(--kagit);color:var(--murekkep);border:3px solid var(--murekkep);border-radius:14px 14px 2px 14px;padding:6px 12px;font:400 20px/1.15 var(--el);max-width:min(210px,46cqw);opacity:0;transform:translateY(6px) scale(.9);transform-origin:100% 100%;transition:opacity .18s,transform .18s;pointer-events:none}
 .balon.var{opacity:1;transform:none}
 .giris-yazi{grid-column:9/-1;padding-bottom:10px}
 .giris-yazi p{font-size:clamp(18px,1.55vw,21px);line-height:1.42;font-weight:500;max-width:34ch}
@@ -238,12 +238,65 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
   .lamba{font-size:14px}
 }
 
+
+/* ---------- Tekir rehber: kaldırımda yürüyen kedi ---------- */
+.rehber{--x:0px;--yon:1;--sure:1200ms;position:fixed;left:0;bottom:0;z-index:40;width:150px;transform:translate3d(var(--x),130%,0);transition:transform var(--sure) linear;pointer-events:none}
+.rehber.acik{transform:translate3d(var(--x),0,0)}
+.rehber-kedi{display:block;width:100%;padding:0;margin:0 0 -4px;background:none;border:0;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.tekir-yan{display:block;width:100%;height:auto;overflow:visible;transform:scaleX(var(--yon));transition:transform .2s}
+.rehber-balon{position:absolute;bottom:calc(100% - 6px);left:30px;width:max-content;max-width:min(300px,calc(100vw - 24px));background:var(--kagit);color:var(--murekkep);border:3px solid var(--murekkep);border-radius:14px 14px 14px 3px;box-shadow:5px 5px 0 var(--murekkep);padding:10px 12px 8px;pointer-events:auto;opacity:0;transform:translateY(8px) scale(.92);transform-origin:0 100%;transition:opacity .18s,transform .18s}
+.rehber.sagda .rehber-balon{left:auto;right:30px;border-radius:14px 14px 3px 14px;transform-origin:100% 100%}
+.rehber-balon.var{opacity:1;transform:none}
+.rb-laf{font:400 22px/1.15 var(--el);margin:0}
+.rb-dug{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.rb-dug button{min-height:40px;padding:6px 12px 7px;font:800 15px/1.1 var(--tabela);font-variation-settings:"wdth" 88;color:var(--murekkep);background:var(--kagit);border:2.5px solid var(--murekkep);border-radius:8px;box-shadow:0 3px 0 var(--murekkep);cursor:pointer}
+.rb-dug .rb-eylem{background:var(--domates);color:#fff}
+.rb-dug button:active{transform:translateY(3px);box-shadow:none}
+.rb-sus{display:block;margin:6px 0 0 auto;min-height:28px;padding:2px 0;background:none;border:0;font:600 13px/1.2 var(--tabela);color:#7a6650;text-decoration:underline;cursor:pointer}
+/* duruşlar: yuru ve uyu eklemli gövdeyle, otur ve goster ayrı çizimle */
+.tekir-yan g{transition:transform .32s cubic-bezier(.3,1.3,.5,1),opacity .16s}
+.ty-govde-g{transform-origin:130px 160px}
+.ty-otur-g,.ty-el,.ty-goz-kapa,.ty-zzz{opacity:0}
+.tekir-yan[data-poz=otur] .ty-yuru-g,.tekir-yan[data-poz=goster] .ty-yuru-g{opacity:0}
+.tekir-yan[data-poz=otur] .ty-otur-g,.tekir-yan[data-poz=goster] .ty-otur-g{opacity:1}
+.tekir-yan[data-poz=goster] .ty-oyakin{opacity:0}
+.tekir-yan[data-poz=goster] .ty-el{opacity:1;transform:rotate(-118deg)}
+.tekir-yan[data-poz=goster] .ty-okafa{transform:rotate(-6deg)}
+.tekir-yan[data-poz=uyu] .ty-govde-g{transform:translateY(36px)}
+.tekir-yan[data-poz=uyu] .ty-bacak{transform:scaleY(.12);opacity:0}
+.tekir-yan[data-poz=uyu] .ty-kafa{transform:translate(-4px,12px) rotate(10deg)}
+.tekir-yan[data-poz=uyu] .ty-kuyruk{transform:rotate(-100deg) translate(-6px,10px)}
+.tekir-yan[data-poz=uyu] .ty-goz-ac{opacity:0}
+.tekir-yan[data-poz=uyu] .ty-goz-kapa,.tekir-yan[data-poz=uyu] .ty-zzz{opacity:1}
+@media(max-width:560px){.rehber{width:108px}.rb-laf{font-size:20px}}
+@media print{.rehber{display:none}}
+
 /* ---------- hareket ---------- */
 @media(prefers-reduced-motion:no-preference){
-  .kuyruk{transform-box:fill-box;transform-origin:20% 0;animation:kuyruk 3.2s ease-in-out infinite}
-  .goz{transform-box:fill-box;transform-origin:50% 50%;animation:kirp 5.5s infinite}
-  .tekir:hover .kuyruk,.tekir:focus-visible .kuyruk{animation-duration:.9s}
+  .tk-kuyruk{transform-box:fill-box;transform-origin:10% 0;animation:kuyruk 3.2s ease-in-out infinite}
+  .tk-goz,.ty-goz-ac{transform-box:fill-box;transform-origin:50% 50%;animation:kirp 5.5s infinite}
+  .tk-kulak-s{transform-box:fill-box;transform-origin:70% 100%;animation:kulak 7s infinite}
+  .tk-kulak-g{transform-box:fill-box;transform-origin:30% 100%;animation:kulak 9s 2s infinite reverse}
+  .tk-kafa,.tk-kulak-s,.tk-kulak-g,.tk-goz{transition:transform .3s}
+  .tekir:hover .tk-kuyruk,.tekir:focus-visible .tk-kuyruk{animation-duration:.9s}
+  .tekir.bakiyor .tk-kafa,.tekir.bakiyor .tk-goz{transform:translateY(3px) rotate(-4deg)}
+  .bebek{transition:transform .12s}
+  @keyframes kulak{0%,90%,100%{transform:none}93%{transform:rotate(-14deg)}96%{transform:rotate(4deg)}}
   .tekir:active svg{transform:translateY(3px) scaleY(.97);transform-origin:50% 100%}
+  .tekir-yan[data-poz=yuru] .ty-ua,.tekir-yan[data-poz=yuru] .ty-yo{animation:adimA .5s linear infinite}
+  .tekir-yan[data-poz=yuru] .ty-ya,.tekir-yan[data-poz=yuru] .ty-uo{animation:adimA .5s -.25s linear infinite}
+  .tekir-yan[data-poz=yuru] .ty-govde-g{animation:sallan .25s ease-in-out infinite alternate}
+  .tekir-yan[data-poz=yuru] .ty-kuyruk{animation:kuyrukY 1s ease-in-out infinite alternate}
+  .tekir-yan[data-poz=otur] .ty-okuyruk{animation:kuyrukO 2.6s ease-in-out infinite}
+  .tekir-yan[data-poz=uyu] .ty-zzz text{animation:zzz 2.4s ease-in-out infinite}
+  .tekir-yan[data-poz=uyu] .ty-zzz text+text{animation-delay:1.2s}
+  .tekir-yan[data-poz=goster] .ty-el{animation:salla 1.1s ease-in-out infinite}
+  @keyframes adimA{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+  @keyframes sallan{to{transform:translateY(-4px)}}
+  @keyframes kuyrukY{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+  @keyframes zzz{0%{opacity:0;transform:translate(0,6px)}40%{opacity:1}100%{opacity:0;transform:translate(6px,-14px)}}
+  @keyframes salla{0%,100%{transform:rotate(-118deg)}50%{transform:rotate(-100deg)}}
+  @keyframes kuyrukO{0%,70%,100%{transform:none}80%{transform:rotate(14deg)}90%{transform:rotate(-4deg)}}
   .kod.var i{animation:damga .32s cubic-bezier(.2,1.6,.4,1) both}
   .kod.var i:nth-child(2){animation-delay:.09s}.kod.var i:nth-child(3){animation-delay:.18s}.kod.var i:nth-child(4){animation-delay:.27s}
   @keyframes kuyruk{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-7deg)}}
@@ -262,7 +315,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 <main>
 <div class="duvar">
   <header class="ust ic">
-    <a class="marka" href="./" aria-label="Mahalle, ana sayfa"><i></i><b>Mahalle Sk.</b></a>
+    <a class="marka" href="./" aria-label="Mahalle, ana sayfa"><i></i><b>Mahalle</b></a>
     <nav aria-label="Sayfa içi">
       <a href="#oyunlar">Oyunlar</a>
       <a href="#oda">Oda kur</a>
@@ -275,37 +328,56 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
   <section class="giris ic" aria-labelledby="baslik">
     <div class="tabela-yer">
       <button class="tekir" id="tekir" type="button" aria-label="Tekir, mahallenin kedisi. Sev.">
-        <svg viewBox="0 0 200 196" aria-hidden="true">
-          <defs><clipPath id="oturak"><rect x="0" y="0" width="200" height="121"/></clipPath></defs>
+        <svg class="tekir-svg" viewBox="0 0 220 210" aria-hidden="true">
+          <defs>
+            <clipPath id="tk-oturak"><rect x="0" y="0" width="220" height="132"/></clipPath>
+            <clipPath id="tk-kafa"><path d="M34 70 C30 36 58 22 92 22 C128 22 154 38 150 72 C156 82 156 92 146 98 C150 110 138 118 128 116 C116 128 70 128 58 116 C46 118 36 110 40 98 C28 92 28 80 34 70 Z"/></clipPath>
+          </defs>
           <!-- kuyruk: tabelanın önüne sarkar -->
-          <g class="kuyruk">
-            <path d="M158 104 C184 108 188 142 176 166 C171 177 160 180 154 172" fill="none" stroke="#2b2118" stroke-width="21" stroke-linecap="round"/>
-            <path d="M158 104 C184 108 188 142 176 166 C171 177 160 180 154 172" fill="none" stroke="#a8927a" stroke-width="14" stroke-linecap="round"/>
-            <path d="M173 116 l10 -5 M178 134 l11 -1 M177 152 l10 4" stroke="#5e4b3b" stroke-width="5" stroke-linecap="round"/>
-            <path d="M162 170 C158 174 156 174 154 172" fill="none" stroke="#f1e5d0" stroke-width="13" stroke-linecap="round"/>
+          <g class="tk-kuyruk">
+            <path d="M168 112 C198 116 204 152 190 178 C184 190 170 192 164 182" fill="none" stroke="#2b2118" stroke-width="24" stroke-linecap="round"/>
+            <path d="M168 112 C198 116 204 152 190 178 C184 190 170 192 164 182" fill="none" stroke="#c09b72" stroke-width="15" stroke-linecap="round"/>
+            <path d="M185 124 l11 -5 M191 143 l12 0 M189 162 l11 5" stroke="#6a4a33" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M172 184 C168 188 165 187 164 182" fill="none" stroke="#f6ead4" stroke-width="14" stroke-linecap="round"/>
           </g>
-          <g clip-path="url(#oturak)">
-            <path d="M34 124 C28 82 58 58 104 60 C146 62 172 88 166 124 Z" fill="#a8927a" stroke="#2b2118" stroke-width="7" stroke-linejoin="round"/>
-            <path d="M126 68 q9 15 4 32 M143 78 q8 13 4 27 M156 94 q4 9 2 18" fill="none" stroke="#5e4b3b" stroke-width="6" stroke-linecap="round"/>
-            <ellipse cx="82" cy="112" rx="25" ry="20" fill="#f1e5d0"/>
+          <!-- gövde -->
+          <g clip-path="url(#tk-oturak)">
+            <path d="M40 136 C30 92 62 70 110 70 C158 70 186 96 178 136 Z" fill="#c09b72" stroke="#2b2118" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M140 80 q10 16 5 34 M158 90 q9 14 5 30 M171 106 q4 9 2 20" fill="none" stroke="#6a4a33" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M70 136 C64 112 76 96 96 94 C116 96 128 112 122 136 Z" fill="#f6ead4"/>
           </g>
           <!-- kulaklar -->
-          <path d="M44 46 L38 6 L72 26 Z" fill="#a8927a" stroke="#2b2118" stroke-width="7" stroke-linejoin="round"/>
-          <path d="M112 46 L120 6 L86 26 Z" fill="#a8927a" stroke="#2b2118" stroke-width="7" stroke-linejoin="round"/>
-          <path d="M47 34 L45 19 L58 27 Z M109 34 L113 19 L99 27 Z" fill="#f2a6a0"/>
-          <!-- kafa -->
-          <ellipse cx="78" cy="58" rx="42" ry="34" fill="#a8927a" stroke="#2b2118" stroke-width="7"/>
-          <path d="M78 27 v13 M65 29 l3 11 M91 29 l-3 11" stroke="#5e4b3b" stroke-width="5.5" stroke-linecap="round"/>
-          <path d="M39 56 h11 M41 68 l10 -3 M117 56 h-11 M115 68 l-10 -3" stroke="#5e4b3b" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="78" cy="74" rx="19" ry="13" fill="#f1e5d0"/>
-          <g class="goz"><ellipse cx="60" cy="56" rx="8" ry="9" fill="#dfe86a" stroke="#2b2118" stroke-width="3.5"/><ellipse cx="96" cy="56" rx="8" ry="9" fill="#dfe86a" stroke="#2b2118" stroke-width="3.5"/><ellipse cx="61" cy="57" rx="2.6" ry="6.5" fill="#2b2118"/><ellipse cx="95" cy="57" rx="2.6" ry="6.5" fill="#2b2118"/></g>
-          <path d="M50 46 q10 -5 19 1 M106 46 q-10 -5 -19 1" fill="none" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/>
-          <path d="M73 68 h10 l-5 6 z" fill="#e2776f" stroke="#2b2118" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M78 75 q-5 7 -11 2 M78 75 q5 7 11 2" fill="none" stroke="#2b2118" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M52 76 l-26 -4 M53 82 l-24 6 M104 76 l26 -4 M103 82 l24 6" stroke="#2b2118" stroke-width="2.5" stroke-linecap="round"/>
+          <g class="tk-kulak-s"><path d="M44 60 L36 12 L80 34 Z" fill="#c09b72" stroke="#2b2118" stroke-width="7" stroke-linejoin="round"/><path d="M48 44 L45 24 L64 36 Z" fill="#ec8f86"/><path d="M48 46 l6 -8 M52 48 l4 -10" stroke="#f6ead4" stroke-width="2.5" stroke-linecap="round"/></g>
+          <g class="tk-kulak-g"><path d="M140 60 L150 12 L106 34 Z" fill="#c09b72" stroke="#2b2118" stroke-width="7" stroke-linejoin="round"/><path d="M136 44 L141 24 L122 36 Z" fill="#ec8f86"/><path d="M136 46 l-6 -8 M132 48 l-4 -10" stroke="#f6ead4" stroke-width="2.5" stroke-linecap="round"/></g>
+          <!-- kafa: yanaklar tüylü -->
+          <g class="tk-kafa">
+            <path d="M34 70 C30 36 58 22 92 22 C128 22 154 38 150 72 C156 82 156 92 146 98 C150 110 138 118 128 116 C116 128 70 128 58 116 C46 118 36 110 40 98 C28 92 28 80 34 70 Z" fill="#c09b72" stroke="#2b2118" stroke-width="7" stroke-linejoin="round"/>
+            <g clip-path="url(#tk-kafa)">
+              <path d="M92 24 v16 M76 26 l4 15 M108 26 l-4 15" stroke="#6a4a33" stroke-width="6" stroke-linecap="round"/>
+              <path d="M30 64 h16 M30 80 l15 -4 M154 64 h-16 M154 80 l-15 -4" stroke="#6a4a33" stroke-width="5.5" stroke-linecap="round"/>
+              <ellipse cx="92" cy="98" rx="30" ry="22" fill="#f6ead4"/>
+              <ellipse cx="56" cy="92" rx="11" ry="7" fill="#ec8f86" opacity=".45"/>
+              <ellipse cx="128" cy="92" rx="11" ry="7" fill="#ec8f86" opacity=".45"/>
+            </g>
+            <g class="tk-goz">
+              <ellipse cx="70" cy="70" rx="11.5" ry="12.5" fill="#cfe05a" stroke="#2b2118" stroke-width="4"/>
+              <ellipse cx="114" cy="70" rx="11.5" ry="12.5" fill="#cfe05a" stroke="#2b2118" stroke-width="4"/>
+              <g class="bebek"><ellipse cx="70" cy="71" rx="3.6" ry="9" fill="#2b2118"/><ellipse cx="114" cy="71" rx="3.6" ry="9" fill="#2b2118"/>
+              <circle cx="73.5" cy="65" r="2.6" fill="#fff"/><circle cx="117.5" cy="65" r="2.6" fill="#fff"/></g>
+            </g>
+            <path d="M56 54 q12 -6 23 1 M128 54 q-12 -6 -23 1" fill="none" stroke="#2b2118" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M86 88 h12 l-6 7 z" fill="#ec8f86" stroke="#2b2118" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M92 95 q-6 8 -13 2 M92 95 q6 8 13 2" fill="none" stroke="#2b2118" stroke-width="3.8" stroke-linecap="round"/>
+            <g fill="#2b2118"><circle cx="74" cy="99" r="1.6"/><circle cx="69" cy="95" r="1.6"/><circle cx="110" cy="99" r="1.6"/><circle cx="115" cy="95" r="1.6"/></g>
+            <path d="M62 96 l-34 -5 M62 103 l-32 7 M122 96 l34 -5 M122 103 l32 7" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <!-- tasma -->
+          <path d="M60 124 C80 134 106 134 126 124" fill="none" stroke="#2b2118" stroke-width="13" stroke-linecap="round"/>
+          <path d="M60 124 C80 134 106 134 126 124" fill="none" stroke="#e23d22" stroke-width="7" stroke-linecap="round"/>
           <!-- patiler tabelanın kenarında -->
-          <g fill="#f1e5d0" stroke="#2b2118" stroke-width="6"><rect x="54" y="108" width="24" height="22" rx="11"/><rect x="88" y="108" width="24" height="22" rx="11"/></g>
-          <path d="M62 122 v6 M70 122 v6 M96 122 v6 M104 122 v6" stroke="#2b2118" stroke-width="2.5" stroke-linecap="round"/>
+          <g fill="#f6ead4" stroke="#2b2118" stroke-width="6.5"><rect x="62" y="122" width="27" height="24" rx="12"/><rect x="99" y="122" width="27" height="24" rx="12"/></g>
+          <path d="M71 137 v6 M80 137 v6 M108 137 v6 M117 137 v6" stroke="#2b2118" stroke-width="2.8" stroke-linecap="round"/>
+          <g class="tk-pul"><circle cx="93" cy="137" r="7.5" fill="#ffd76a" stroke="#2b2118" stroke-width="3.5"/><path d="M90 136 h6" stroke="#2b2118" stroke-width="2.2" stroke-linecap="round"/></g>
         </svg>
       </button>
       <span class="balon" id="balon" role="status"></span>
@@ -513,13 +585,43 @@ const gece = ac => {
 gece(oku('mahalle-gece') === '1');
 lamba.addEventListener('click', () => { const ac = !kok.hasAttribute('data-gece'); gece(ac); sakla('mahalle-gece', ac ? '1' : null); });
 
-// Tekir
-const LAF = ['Miyav.', 'Ebe sensin.', 'Misketlere ben dokunmadım.', 'Kodu at, geliyorum.', 'Bakkalın önündeyim.', 'Mırr.'];
+// Tekir: tabelada oturur, sayfa kayınca kaldırıma iner ve yol gösterir (ortak/tekir.js)
+const LAF = ['Aşağı gel, kapılar aşağıda.', 'Miyav.', 'Ebe sensin.', 'Misketlere ben dokunmadım.', 'Kodu at, geliyorum.', 'Mırr.'];
 let lafNo = 0, lafSure;
-$('#tekir').addEventListener('click', () => {
-  const b = $('#balon'); b.textContent = LAF[lafNo++ % LAF.length]; b.classList.add('var');
-  clearTimeout(lafSure); lafSure = setTimeout(() => b.classList.remove('var'), 2200);
-});
+const tabelaLaf = m => {
+  const b = $('#balon'); b.textContent = m; b.classList.add('var'); $('#tekir').classList.add('bakiyor');
+  clearTimeout(lafSure); lafSure = setTimeout(() => { b.classList.remove('var'); $('#tekir').classList.remove('bakiyor'); }, 2600);
+};
+$('#tekir').addEventListener('click', () => tabelaLaf(LAF[lafNo++ % LAF.length]));
+setTimeout(() => { if (scrollY < 40) tabelaLaf(LAF[lafNo++]); }, 2200);
+let rehber = null;
+import('./ortak/tekir.js').then(T => {
+  T.tekirGozIzle($('#tekir svg'));
+  const bilet = $('#bilet'), kayKadar = el => el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  rehber = T.tekirRehber({
+    giris: $('.tabela'),
+    adimlar: [
+      { hedef: $('#oyunlar'), x: .86,
+        laf: () => 'Bir kapıya dokun, oyun açılır. Arkadaşınla oynayacaksan oda kur.',
+        eylem: () => ({ yazi: 'Oda kurmaya götür', yap: () => kayKadar(bilet) }) },
+      { hedef: bilet, x: .04,
+        laf: () => !kimlikVar ? 'Önce bir yüzünü görelim. Foto Mahalle\'de kılığını seç.'
+          : $('#kod').classList.contains('var') ? 'Bilet hazır. Bağlantıyı gruba at, gelsinler.'
+          : !ad.value.trim() ? 'Sokakta sana ne derler? Adını yaz, oyununu seç.'
+          : 'Oyununu seç, "Oda kur"a bas. Kod buraya basılır.',
+        eylem: () => !kimlikVar ? { yazi: 'Foto Mahalle\'ye git', yap: () => { location.href = 'karakter/'; } }
+          : $('#kod').classList.contains('var') ? { yazi: kopyaYazi, yap: () => $('#kopya').click() }
+          : !ad.value.trim() ? { yazi: 'Adımı yazayım', yap: () => { kayKadar(ad); ad.focus({ preventScroll: true }); } }
+          : { yazi: 'Oda kur', yap: () => $('#kur').click() } },
+      { hedef: $('#katil'), x: .9,
+        laf: () => 'Kod sende mi? Buraya yaz, "Katıl"a bas.',
+        eylem: () => ({ yazi: 'Kodu yazayım', yap: () => { kayKadar($('#katilKod')); $('#katilKod').focus({ preventScroll: true }); } }) },
+      { hedef: $('#sirada'), x: .5,
+        laf: () => kok.hasAttribute('data-gece') ? 'Bunlar sırada bekliyor. Lambalar yandı, bir el daha?' : 'Bunlar sırada bekliyor. Akşam olduysa lambaları yak.',
+        eylem: () => kok.hasAttribute('data-gece') ? null : { yazi: 'Lambaları yak', yap: () => lamba.click() } }
+    ]
+  });
+}).catch(() => {});
 
 // ortak oyuncu adı (oyunlar da buradan okur)
 const ad = $('#ad');
@@ -570,6 +672,7 @@ $('#bilet').addEventListener('submit', e => {
   $('#url').textContent = url; $('#gir').href = url;
   $('#bekle').hidden = true; $('#url').hidden = $('#kopya').hidden = $('#gir').hidden = false;
   $('#kopya').textContent = kopyaYazi; $('#kur').textContent = 'Başka kod ver';
+  if (rehber) rehber.soyle('Bilet hazır. Bağlantıyı gruba at, gelsinler.', { yazi: kopyaYazi, yap: () => $('#kopya').click() });
 });
 $('#kopya').addEventListener('click', async () => {
   const url = $('#url').textContent, b = $('#kopya'), kod = kutular.map(k => k.textContent).join('');

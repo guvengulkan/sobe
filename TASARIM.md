@@ -21,3 +21,9 @@
 4. Oda kodu her yerde bilet kutucuklarıyla gösterilir.
 5. Bilgi cümleyle yazılır ("2 ya da 4 kişi. Beş dakika kadar."), etiket rozetiyle değil.
 6. Ses: kısa, sokak ağzı, abartısız. Gece teması `data-gece`, anahtar `mahalle-gece`.
+
+## Tekir: mahallenin kedisi ve rehberi
+- Çizim ve davranış tek yerde: `ortak/tekir.js`. Tabelada önden oturan Tekir (`tekirTabelaSVG`, göz bebekleri imleci izler, kulak oynatır, göz kırpar) ve yandan eklemli Tekir (`tekirYanSVG`: `yuru`, `otur`, `goster`, `uyu` duruşları, `data-poz` ile).
+- Görünüş: tekir kürk `#c09b72`, çizgiler `#6a4a33`, krem göğüs ve patiler, domates tasma ve sarı pul. Her yerde 6-7 px mürekkep çizgi.
+- Davranış: tabela ekrandan çıkınca Tekir kaldırıma (ekranın altına) iner, görünen bölüme yürür, oturur ve sıradaki adımı söyler (kılık seç, adını yaz, oda kur, bağlantıyı gruba at, kodla katıl, lambaları yak). Balondaki kırmızı düğme o adımı yapar. 16 sn dokunulmazsa uyur.
+- Saygı: balon 10 sn sonra kendiliğinden kapanır, "Tamam" denen laf tekrar edilmez, "Tekir sussun" `mahalle-tekir-sus` anahtarına yazılır (Tekir'e dokununca yeniden konuşur). Hareket azaltma tercihinde yürümez, yerinde belirir.
