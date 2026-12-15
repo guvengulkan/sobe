@@ -23,7 +23,9 @@
 6. Ses: kısa, sokak ağzı, abartısız. Gece teması `data-gece`, anahtar `mahalle-gece`.
 
 ## Tekir: mahallenin kedisi ve rehberi
-- Çizim ve davranış tek yerde: `ortak/tekir.js`. Tabelada önden oturan Tekir (`tekirTabelaSVG`, göz bebekleri imleci izler, kulak oynatır, göz kırpar) ve yandan eklemli Tekir (`tekirYanSVG`: `yuru`, `otur`, `goster`, `uyu` duruşları, `data-poz` ile).
-- Görünüş: tekir kürk `#c09b72`, çizgiler `#6a4a33`, krem göğüs ve patiler, domates tasma ve sarı pul. Her yerde 6-7 px mürekkep çizgi.
+- Çizim ve davranış tek yerde: `ortak/tekir.js`. Tabelada önden Tekir (`tekirTabelaSVG`: patileri tabelanın kenarında, kuyruğu önüne sarkar; göz bebekleri imleci izler, kulak oynatır, göz kırpar) ve yandan Tekir (`tekirYanSVG`: `yuru`, `otur`, `goster`, `uyu` duruşları, `data-poz` ile). Yandan çizimde üç ayrı gövde ve hepsinin paylaştığı tek kafa var; kafanın yeri ve duruş geçişleri `index.html` CSS'inde.
+- Karakter: iri kafalı, kısa bacaklı sokak kedisi. Gözler iri ve yuvarlak (ince sarı-yeşil halka, büyük göz bebeği, tek parlama), burun ve ağız küçük ve gözlere yakın; kaş yok, asık surat yok. Sağ kulağı çentikli (kısırlaştırılmış sokak kedisi işareti), yanaklarında birer tüy tutamı.
+- Görünüş: kürk `#b89a7c`, gölge tonu `#96785c` (uzak bacak, uzak kulak), tekir çizgileri `#5a4233`, krem ağız çevresi ve çoraplar `#fbf0dc`, domates tasma ve sarı pul. Çizgiler düz şerit değil, dibi kalın ucu sivri fırça darbesi (`dil()`); kuyruk halkalı, ucu koyu. Dış çizgi 7 birim mürekkep, yüz ayrıntıları 2.6-4.5.
+- Ölçü: tabeladaki Tekir `viewBox` içinde y=160 çizgisine oturur; `.tekir` bu yüzden kendi yüksekliğinin %27.3'ü kadar aşağı kaydırılır (ölçekten bağımsız). 1280 px altında kulakları üst menüye değmesin diye tabela biraz aşağı iner.
 - Davranış: tabela ekrandan çıkınca Tekir kaldırıma (ekranın altına) iner, görünen bölüme yürür, oturur ve sıradaki adımı söyler (kılık seç, adını yaz, oda kur, bağlantıyı gruba at, kodla katıl, lambaları yak). Balondaki kırmızı düğme o adımı yapar. 16 sn dokunulmazsa uyur.
 - Saygı: balon 10 sn sonra kendiliğinden kapanır, "Tamam" denen laf tekrar edilmez, "Tekir sussun" `mahalle-tekir-sus` anahtarına yazılır (Tekir'e dokununca yeniden konuşur). Hareket azaltma tercihinde yürümez, yerinde belirir.
