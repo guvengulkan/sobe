@@ -95,6 +95,9 @@ body.dokun #lobi{top:auto;bottom:calc(215px + env(safe-area-inset-bottom))}@medi
 .secim.kucuk button{text-align:center}
 #yukle{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font:700 22px "Baloo 2";z-index:30;background:#1d2a1f}
 @media(max-width:600px){#menu .kart,#son .kart{padding:18px}.rozet{font-size:14px;padding:4px 9px}#gozBar{width:60px}}
+
+/* Dokunmatik ekranda küçük bağlantılara parmak payı (en az 44px) */
+@media (pointer:coarse){#eve:not([hidden]),.kilik:not([hidden]),.kilikGit:not([hidden]),#fpsDugme{display:inline-flex;align-items:center;min-height:44px}#fpsDugme{min-height:44px!important}}
 </style>
 </head>
 <body>
@@ -138,7 +141,6 @@ body.dokun #lobi{top:auto;bottom:calc(215px + env(safe-area-inset-bottom))}@medi
       <button data-v="0" aria-pressed="true">Çizgi film<small>Kalın kontur, parlak renk</small></button>
       <button data-v="1" aria-pressed="false">Suluboya<small>Kâğıt ve akan boya</small></button>
       <button data-v="2" aria-pressed="false">Ay ışığı<small>Gece, fenerler, ateşböcekleri</small></button>
-      <button data-v="3" aria-pressed="false">Piksel<small>Retro oyun paleti</small></button>
     </div>
     <div class="etiket">Zorluk</div>
     <div class="secim" id="sZor">
@@ -962,6 +964,7 @@ const OYUNCU = { yuru: 3.3, kos: 5.6, egil: 1.9 };
 let ayar = { rol: 'saklan', stil: 0, zor: 1, kalite: 'oto', fps: false };
 try { Object.assign(ayar, JSON.parse(localStorage.getItem('sobe-ayar') || '{}')); } catch (e) {}
 try { if (!ayar.ad) ayar.ad = localStorage.getItem('mahalle-ad') || ''; } catch (e) {}
+if (ayar.stil === 3) ayar.stil = 0; // piksel stili kaldırıldı (Güven kararı)
 let D = null; // aktif tur
 let oyuncu, ebeKisi, saklananlar = [];
 const KISILER = [{ ad: 'Defne', r: 0xe8505b, s: 0xfff1d6 }, { ad: 'Kerem', r: 0x3d7dd8, s: 0xffc94a }, { ad: 'Ada', r: 0x9b59d0, s: 0x7fe0c4 }, { ad: 'Mert', r: 0x2fa36b, s: 0xff8a3c }];

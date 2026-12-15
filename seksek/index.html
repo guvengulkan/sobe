@@ -133,6 +133,9 @@ details.ince summary{font:800 14px/1 var(--tabela);color:var(--soluk);cursor:poi
 @media (orientation:landscape) and (max-height:520px){.serit{padding:6px 14px}.serit svg{height:34px}.govde{padding:10px 16px 14px}#menu h1{font-size:44px}.alt{font-size:14.5px;margin:4px 0 6px}.secim button small{display:none}.etiket{margin:8px 0 4px}.basla{margin-top:10px}#ayaklar button{min-height:52px}#ritim{height:46px}#duyuru{top:30%}}
 @media(max-width:600px){#ipucu{top:calc(104px + env(safe-area-inset-top));font-size:14.5px}.serit{padding:10px 12px 8px}.serit svg{height:44px}.serit a{font-size:17px}.govde{padding:14px 16px 18px}#son .kart{padding:18px}.rozet{font-size:14px;padding:5px 9px}.oy{font-size:13.5px}.kart{box-shadow:6px 6px 0 var(--ink)}}
 @media(prefers-reduced-motion:reduce){.secim button,.btn,.oy,#duyuru,#ipucu{transition:none}.arti{animation-duration:.01s}#menu .kart,#lobi{transform:none}#lobi{transform:translateX(-50%)}}
+
+/* Dokunmatik ekranda küçük bağlantılara parmak payı (en az 44px) */
+@media (pointer:coarse){#eve:not([hidden]),.kilik:not([hidden]),.kilikGit:not([hidden]),#fpsDugme{display:inline-flex;align-items:center;min-height:44px}#fpsDugme{min-height:44px!important}}
 </style>
 </head>
 <body>

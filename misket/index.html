@@ -87,6 +87,9 @@ h1,h2,.bas{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
 #yukle{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font:700 22px "Baloo 2";z-index:30;background:#3a2a1c}
 @media (orientation:landscape) and (max-height:500px){#menu .kart{padding:14px 18px}#menu h1{font-size:40px}#menu .alt,.tuslar{display:none}.secim button small{display:none}.etiket{margin:8px 0 4px}.basla{margin-top:10px}#guc{bottom:calc(14px + env(safe-area-inset-bottom))}}
 @media(max-width:600px){#menu .kart,#son .kart{padding:18px}.rozet{font-size:14px;padding:4px 9px}.oy{font-size:13px;padding:3px 8px 3px 5px}.oy b{font-size:16px}}
+
+/* Dokunmatik ekranda küçük bağlantılara parmak payı (en az 44px) */
+@media (pointer:coarse){#eve:not([hidden]),.kilik:not([hidden]),.kilikGit:not([hidden]),#fpsDugme{display:inline-flex;align-items:center;min-height:44px}#fpsDugme{min-height:44px!important}}
 </style>
 </head>
 <body>

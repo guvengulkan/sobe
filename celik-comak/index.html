@@ -121,6 +121,9 @@ i.portre{overflow:hidden;display:block;flex:none;border:2.5px solid var(--murekk
 @media (orientation:landscape) and (max-height:520px){#menu .kart{padding:12px 16px}.tabela h1{font-size:34px;padding:6px 14px 8px}.alt,.not,.tebesir{display:none}.secim button small{display:none}.secim button{min-height:44px;padding:5px 9px}.etiket{margin:7px 0 4px}#basla{margin-top:10px;min-height:46px}#cevrimAc{margin-top:10px}#zaman{bottom:calc(52px + env(safe-area-inset-bottom))}#sayac{bottom:calc(52px + env(safe-area-inset-bottom))}#menu .kart{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;width:min(760px,100%)}#menu .kart>.tam{grid-column:1/-1}}
 @media(max-width:600px){#sStil button small{display:none}#sStil button{text-align:center;padding:8px 4px}#menu .kart{padding:16px 15px 17px}.alt{font-size:15.5px}.plaka{font-size:14px;padding:4px 8px}.oy{font-size:13px;padding:3px 7px 3px 5px;gap:6px}.oy b{font-size:19px}.oy i{width:11px;height:18px}.secim{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.arti{animation-duration:.01s}}
+
+/* Dokunmatik ekranda küçük bağlantılara parmak payı (en az 44px) */
+@media (pointer:coarse){#eve:not([hidden]),.kilik:not([hidden]),.kilikGit:not([hidden]),#fpsDugme{display:inline-flex;align-items:center;min-height:44px}#fpsDugme{min-height:44px!important}}
 </style>
 </head>
 <body>

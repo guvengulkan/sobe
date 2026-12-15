@@ -389,7 +389,7 @@ export function govdeDokusu(THREE, kar, geo) {
     const t = new THREE.CanvasTexture(tuval);
     t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4;
     return t;
-  }, 90);
+  }, 40); // en çok 40 doku (~14 MB ekran kartı belleği); eskisi atılır
 }
 
 // ---------------- A) Oyunun çocuğunu yerinde giydir ----------------

@@ -120,6 +120,9 @@ i.portre{overflow:hidden;display:block;background:var(--kagit)}i.portre svg{disp
 @media (orientation:landscape) and (max-height:520px){.govde{padding:10px 16px 12px}#menu h1{font-size:44px}.alt,.tuslar{display:none}.secim button small{display:none}.etiket{margin:7px 0 4px}.btn.tam{margin-top:8px}.tebesir{padding:5px 16px;font-size:18px}#menu .secimler{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#ipucu{top:calc(58px + env(safe-area-inset-top));font-size:13px}#joy{bottom:calc(16px + env(safe-area-inset-bottom))}#bTut{bottom:calc(18px + env(safe-area-inset-bottom));height:80px}#bEgil{bottom:calc(18px + env(safe-area-inset-bottom))}#bZipla{bottom:calc(110px + env(safe-area-inset-bottom));height:46px}#duyuru{top:30%}}
 @media(max-width:600px){#ipucu{top:calc(104px + env(safe-area-inset-top));font-size:13.5px;padding:4px 9px 5px}#guc{bottom:calc(186px + env(safe-area-inset-bottom))}.govde{padding:13px 15px 16px}.rozet{font-size:14px;padding:4px 8px 5px}.oy{font-size:13px;padding:2px 7px 3px 5px;gap:5px}.oy b{font-size:15px}.oy em{font-size:13px}#skorlar{gap:5px}.kart{box-shadow:5px 5px 0 var(--murekkep)}.alt{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.arti{animation-duration:.01s;animation-delay:1s}#menu .kart,#son .kart,#cevrim .kart,#lobi,#duyuru{rotate:0deg}}
+
+/* Dokunmatik ekranda küçük bağlantılara parmak payı (en az 44px) */
+@media (pointer:coarse){#eve:not([hidden]),.kilik:not([hidden]),.kilikGit:not([hidden]),#fpsDugme{display:inline-flex;align-items:center;min-height:44px}#fpsDugme{min-height:44px!important}}
 </style>
 </head>
 <body>

@@ -117,6 +117,9 @@ h2{font:800 clamp(34px,8vw,48px)/.92 var(--tabela);font-variation-settings:"wdth
   #menu.kisa .uzun{display:none}}
 @media (orientation:landscape) and (max-height:520px){#menu .kart{padding:10px 16px 12px;width:min(560px,100%)}h1{font-size:40px}.baslik svg{width:36px;height:44px}.alt,.elyazi,.not.uzun{display:none}.secim button small{display:none}.etiket{margin:6px 0 3px}.eylem{margin-top:10px;grid-template-columns:1fr 1fr}.kuyruk{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.arti{animation-duration:.01s}}
+
+/* Dokunmatik ekranda küçük bağlantılara parmak payı (en az 44px) */
+@media (pointer:coarse){#eve:not([hidden]),.kilik:not([hidden]),.kilikGit:not([hidden]),#fpsDugme{display:inline-flex;align-items:center;min-height:44px}#fpsDugme{min-height:44px!important}}
 </style>
 </head>
 <body>
