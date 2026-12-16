@@ -12,7 +12,7 @@
 <meta property="og:image" content="resim/misket.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&family=Inter:wght@500;600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat+Brush&display=swap" rel="stylesheet">
 <style>
 /*
 MAHALLE — tasarım notu (ayrıntısı TASARIM.md)
@@ -311,6 +311,30 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+/* PIBBO VITRINI: Pibbo marka rehberi (lacivert #0E1433, sari #F5B82E baskin, Nunito Black + Inter). Mahalle'nin murekkep cizgisi ve sert golgesi afisin cercevesinde kalir; afisin ici Pibbo'nundur. */
+.pibbo{margin-top:clamp(56px,7vw,88px)}
+.pibbo-tebesir{font-family:"Caveat Brush",cursive;font-size:clamp(26px,3vw,34px);color:#fbf6ea;margin:0 0 14px 6px;transform:rotate(-1.5deg)}
+.pibbo-afis{position:relative;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:24px;overflow:hidden;
+  background:radial-gradient(ellipse at 70% 45%,#1b2560 0,#0E1433 70%);color:#fff;border-radius:28px;border:4px solid #2b2118;box-shadow:10px 10px 0 #2b2118;
+  padding:clamp(28px,4.5vw,56px);font-family:Inter,system-ui,sans-serif}
+.pibbo-afis::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.85;background:
+  linear-gradient(#38D6B4,#38D6B4) 6% 12%/16px 16px no-repeat,linear-gradient(#FF5A4E,#FF5A4E) 46% 8%/12px 12px no-repeat,
+  linear-gradient(#5BB8FF,#5BB8FF) 94% 14%/18px 18px no-repeat,linear-gradient(#F5B82E,#F5B82E) 88% 88%/14px 14px no-repeat,
+  linear-gradient(#38D6B4,#38D6B4) 52% 92%/12px 12px no-repeat,linear-gradient(#FF5A4E,#FF5A4E) 3% 86%/14px 14px no-repeat}
+.pibbo-metin{position:relative}
+.pibbo-logo{width:clamp(150px,18vw,210px);height:auto;display:block;margin-bottom:clamp(18px,2.5vw,28px)}
+.kaldirim .pibbo h2{filter:none;font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:clamp(40px,5.4vw,68px);line-height:1;letter-spacing:-.01em;margin:0;text-transform:none}
+.pibbo h2 span{display:block;color:#F5B82E}
+.pibbo-metin p{font-size:clamp(16px,1.6vw,19px);line-height:1.5;color:#c9cdf0;max-width:34ch;margin:16px 0 26px}
+.pibbo-magaza{display:flex;flex-wrap:wrap;gap:12px}
+.pibbo-magaza a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:168px;min-height:56px;padding:10px 22px;border-radius:16px;background:#fff;color:#0E1433;
+  font:900 20px/1.05 Nunito,system-ui,sans-serif;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.pibbo-magaza a small{font:600 12px/1.2 Inter,system-ui,sans-serif;opacity:.75}
+.pibbo-maskot{position:relative;width:100%;max-width:340px;height:auto;justify-self:center;animation:pibboSelam 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes pibboSelam{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.pibbo-maskot{animation:none}}
+@media (max-width:640px){.pibbo-afis{grid-template-columns:1fr;text-align:center}.pibbo-maskot{grid-row:1;max-width:190px}.pibbo-logo{margin-inline:auto}.pibbo-metin p{margin-inline:auto}.pibbo-magaza{justify-content:center}}
+
 </style>
 </head>
 <body>
@@ -552,8 +576,24 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
       </section>
     </div>
 
+<section id="pibbo" class="pibbo" aria-labelledby="pibboBas">
+  <p class="pibbo-tebesir">Mahalle'yi Pibbo destekliyor.</p>
+  <div class="pibbo-afis">
+    <div class="pibbo-metin">
+      <img class="pibbo-logo" src="pibbo/logo-koyu-seffaf.svg" alt="Pibbo" width="1509" height="626">
+      <h2 id="pibboBas">Her ay <span>yeni bir oyun.</span></h2>
+      <p>Pibbo, herkes için kısa, eğlenceli ve ücretsiz oyunlar yapar. Tek uygulamada 23 oyun, her gün yeni bir eğlence.</p>
+      <div class="pibbo-magaza">
+        <a aria-disabled="true"><small>Yakında</small>App Store</a>
+        <a aria-disabled="true"><small>Yakında</small>Google Play</a>
+      </div>
+    </div>
+    <img class="pibbo-maskot" src="pibbo/maskot-selam.svg" alt="" width="600" height="600">
+  </div>
+</section>
+
     <footer>
-      <span>Mahalle. Lambalar yanınca herkes evine.</span>
+      <span>Mahalle. Lambalar yanınca herkes evine. Mahalle'yi <a href="#pibbo">Pibbo</a> destekliyor.</span>
       <nav aria-label="Alt"><a href="misket/">Misket</a><a href="sobe/">Sobe!</a><a href="#oyunlar">Bütün oyunlar</a><a href="#sirada">Yakında</a><a href="#baslik">Yukarı çık</a></nav>
     </footer>
   </div>
@@ -611,7 +651,9 @@ import('./ortak/tekir.js').then(T => {
         eylem: () => ({ yazi: 'Kodu yazayım', yap: () => { kayKadar($('#katilKod')); $('#katilKod').focus({ preventScroll: true }); } }) },
       { hedef: $('#sirada'), x: .5,
         laf: () => kok.hasAttribute('data-gece') ? 'Bunlar sırada bekliyor. Lambalar yandı, bir el daha?' : 'Bunlar sırada bekliyor. Akşam olduysa lambaları yak.',
-        eylem: () => kok.hasAttribute('data-gece') ? null : { yazi: 'Lambaları yak', yap: () => lamba.click() } }
+        eylem: () => kok.hasAttribute('data-gece') ? null : { yazi: 'Lambaları yak', yap: () => lamba.click() } },
+      { hedef: $('#pibbo'), x: .06,
+        laf: () => 'Bu sarı kutu Pibbo. Mahalle\'nin lambalarını o yakıyor, kendi oyunları da var.' }
     ]
   });
 }).catch(() => {});
