@@ -8,7 +8,7 @@
 - Her bölümde "başlık + açıklama + ızgara" tekrarı; metin tanıtım broşürü dili.
 
 ## Yön: sayfa bir sokak
-- **Fikir:** üstte hardal badanalı duvar, duvarda emaye sokak tabelası (başlık tabelanın kendisi: "Aşağı gel, oyun var."), üstünde Tekir. Oyunlar kapı numarasıyla (1, 2) asılı. Bordürün altı kaldırım: oda kurma bir **bilet**, sıradaki oyunlar tebeşirle çizilmiş **seksek** (3-8).
+- **Fikir:** üstte hardal badanalı duvar, duvarda emaye sokak tabelası (başlık tabelanın kendisi: "Aşağı gel, oyun var."), üstünde Tekir. Oyunlar duvarda numaralı pencereler (1, 2) gibi asılı; "kapı" denmez, "pencere" denir. Bordürün altı kaldırım: oda kurma bir **bilet**, sıradaki oyunlar tebeşirle çizilmiş **seksek** (3-8).
 - **Yazı:** Bricolage Grotesque; başlıklarda dar ve 800 (tabela), metinde normal. Caveat Brush yalnızca tebeşir ve duvar yazısında.
 - **Renk:** hardal `#f2c24f`, emaye mavi `#1c4fa1`, domates `#e23d22`, krem kâğıt `#fff6e6`, mürekkep `#2b2118`, asfalt `#383532`. Gece: lacivert `#19213f`.
 - **Yerleşim:** sola yaslı, asimetrik; hafif yamuk asılmış nesneler; kart ızgarası yok.
